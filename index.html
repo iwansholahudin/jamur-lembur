@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamur Lembur — Jamur Tiram Segar & Premium dari Kumbung Kami</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/png" sizes="32x32" href="asset/logo.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #B52717;
+            --primary-dark: #8C1D10;
+            --secondary: #FCC047;
+            --accent: #B8664E;
+            --dark-accent: #775A4E;
+            --bg: #FBFBFA;
+            --highlight: #F6E8D8;
+            --cta: #25D366;
+            --cta-dark: #1DA851;
+            --ink: #3A3A24;
+            --ink-soft: #6E6E52;
+            --border: #C1918B;
+            --footer-bg: #241914;
+            --radius-lg: 20px;
+            --shadow-soft: 0 10px 30px rgba(181, 39, 23, 0.10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary);
+            background: rgba(252, 192, 71, 0.14);
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .section-head {
+            max-width: 620px;
+            margin-bottom: 44px;
+        }
+
+        .section-head.center {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .section-head h2 {
+            font-size: 32px;
+            line-height: 1.25;
+        }
+
+        .section-head p {
+            margin-top: 12px;
+            color: var(--ink-soft);
+            font-size: 15.5px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14.5px;
+            padding: 14px 26px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .btn-primary {
+            background: var(--cta);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--cta-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: var(--primary-dark);
+        }
+
+        .btn-white:hover {
+            background: var(--highlight);
+        }
+
+        .btn-outline-white {
+            border-color: rgba(255, 255, 255, 0.6);
+            color: #fff;
+        }
+
+        .btn-outline-white:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ===== REVEAL ANIMATION ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            padding: 18px 0;
+            transition: background .35s ease, box-shadow .35s ease, padding .35s ease;
+        }
+
+        header.scrolled {
+            background: rgba(250, 250, 250, 0.92);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            padding: 12px 0;
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 220px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            transition: all .35s ease;
+        }
+
+
+        header.scrolled .brand-mark {
+            width: 120px;
+            height: 48px;
+        }
+
+        .brand-mark img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-text .display {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--ink);
+        }
+
+        header:not(.scrolled) .brand-text .display {
+            color: #fff;
+        }
+
+        .brand-text span {
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        header:not(.scrolled) .brand-text span {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        nav.links {
+            display: flex;
+            gap: 26px;
+        }
+
+        nav.links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--ink);
+            opacity: 0.82;
+            transition: .2s;
+        }
+
+        header:not(.scrolled) nav.links a {
+            color: #fff;
+        }
+
+        nav.links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-left: auto;
+        }
+
+        header:not(.scrolled) .nav-right {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(252, 192, 71, 0.15);
+            color: var(--primary);
+            font-size: 16px;
+            text-decoration: none;
+            transition: .2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        header:not(.scrolled) .icon-btn {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+        }
+
+        .icon-btn:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        header:not(.scrolled) .mobile-toggle {
+            color: #fff;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(160deg, #2A0E08 0%, #775A4E 45%, #B52717 100%);
+            overflow: hidden;
+            padding-top: 90px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(252, 192, 71, 0.35), transparent 55%),
+                radial-gradient(circle at 10% 85%, rgba(184, 102, 78, 0.25), transparent 50%);
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-text .eyebrow {
+            background: rgba(255, 255, 255, 0.15);
+            color: #FFF3D6;
+        }
+
+        .hero-text h1 {
+            color: #fff;
+            font-size: 46px;
+            line-height: 1.18;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-text h1 .accent {
+            color: var(--secondary);
+        }
+
+        .hero-text p.lead {
+            margin-top: 18px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 16px;
+            max-width: 480px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats-row {
+            display: flex;
+            gap: 30px;
+            margin-top: 44px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats-row div .num {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .hero-stats-row div .lbl {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 2px;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-visual .glow {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: rgba(252, 192, 71, 0.35);
+            filter: blur(60px);
+        }
+
+        .hero-image {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            animation: float 5s ease-in-out infinite;
+            z-index: 2;
+            object-fit: contain;
+            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, .25));
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        .badge-fresh {
+            position: absolute;
+            top: 14%;
+            right: 6%;
+            background: #fff;
+            border-radius: 14px;
+            padding: 10px 16px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 3;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .scroll-cue .line {
+            width: 1px;
+            height: 34px;
+            background: rgba(255, 255, 255, 0.4);
+            animation: scrollLine 1.8s infinite;
+        }
+
+        @keyframes scrollLine {
+            0% {
+                opacity: 0;
+                transform: scaleY(0);
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scaleY(1);
+            }
+        }
+
+        /* ===== KEUNGGULAN ===== */
+        .keunggulan {
+            background: linear-gradient(180deg, #FBEAE6, var(--bg));
+            padding: 80px 0 60px;
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .adv-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 28px 22px;
+            text-align: left;
+            box-shadow: var(--shadow-soft);
+            transition: transform .25s ease, box-shadow .25s ease;
+            border: 1px solid rgba(193, 145, 139, 0.4);
+        }
+
+        .adv-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 34px rgba(181, 39, 23, 0.18);
+        }
+
+        .adv-ico {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(252, 192, 71, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .adv-card h4 {
+            font-size: 16.5px;
+            margin-bottom: 6px;
+        }
+
+        .adv-card p {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+        }
+
+        /* ===== PRODUK ===== */
+        .produk {
+            padding: 90px 0;
+        }
+
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .prod-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(193, 145, 139, 0.4);
+            transition: transform .25s ease, box-shadow .25s ease;
+            position: relative;
+        }
+
+        .prod-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 36px rgba(181, 39, 23, 0.2);
+        }
+
+        .prod-photo {
+            height: 190px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #F6E8D8, #F0C9A0);
+            padding: 20px;
+        }
+
+        .prod-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform .3s ease;
+        }
+
+        .prod-card:hover .prod-img {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        .prod-photo svg {
+            width: 60%;
+        }
+
+        .prod-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--cta);
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4);
+        }
+
+        .prod-body {
+            padding: 22px;
+        }
+
+        .prod-body h4 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .prod-body p.desc {
+            font-size: 13px;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+            min-height: 38px;
+        }
+
+        .prod-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .prod-price {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-size: 16px;
+        }
+
+        .prod-price span {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--ink-soft);
+        }
+
+        .prod-link {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .prod-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== TENTANG KAMI ===== */
+        .about {
+            background: var(--highlight);
+            padding: 90px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .about-photo {
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 4/5;
+            background: linear-gradient(160deg, #B52717, #FCC047);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(181, 39, 23, 0.25);
+        }
+
+        .about-photo svg {
+            width: 70%;
+        }
+
+        .about-copy .section-head {
+            margin-bottom: 20px;
+        }
+
+        .about-copy p.body-text {
+            color: var(--ink-soft);
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item .num {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: var(--primary-dark);
+        }
+
+        .stat-item .lbl {
+            font-size: 12px;
+            color: var(--ink-soft);
+            margin-top: 4px;
+        }
+
+        /* ===== MENGAPA MEMILIH KAMI (zigzag) ===== */
+        .why {
+            background: var(--bg);
+            padding: 90px 0;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .why-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(181, 39, 23, 0.08);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(181, 39, 23, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .why-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--secondary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .why-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .why-icon {
+            width: 54px;
+            height: 54px;
+            background: var(--highlight);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            transition: transform 0.4s ease;
+        }
+
+        .why-card:hover .why-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--secondary);
+        }
+
+        .why-content .num-tag {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .why-content h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .why-content p {
+            color: var(--ink-soft);
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        /* ===== PROSES BUDIDAYA ===== */
+        .budidaya {
+            background: linear-gradient(180deg, #2A0E08, #775A4E);
+            padding: 90px 0;
+            color: #fff;
+        }
+
+        .budidaya .section-head p {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .budidaya .eyebrow {
+            background: rgba(255, 255, 255, 0.15);
+            color: #FFF3D6;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 34px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 10px, transparent 10px 18px);
+            z-index: 0;
+        }
+
+        .tl-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .tl-dot {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 14px;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+            border: 3px solid var(--secondary);
+        }
+
+        .tl-step h5 {
+            font-size: 13.5px;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .tl-step p {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        /* ===== GALERI ===== */
+        .galeri {
+            padding: 90px 0;
+        }
+
+        .gal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .gal-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 1 / 0.85;
+        }
+
+        .gal-item .ph {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(150deg, var(--secondary), var(--primary));
+            transition: transform .4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gal-item:nth-child(2n) .ph {
+            background: linear-gradient(150deg, var(--accent), #6b4f45);
+        }
+
+        .gal-item:nth-child(3n) .ph {
+            background: linear-gradient(150deg, #FCD98B, var(--primary-dark));
+        }
+
+        .gal-item .ph span {
+            font-size: 38px;
+        }
+
+        .gal-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(181, 39, 23, 0.72);
+            opacity: 0;
+            transition: opacity .3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+            padding: 16px;
+        }
+
+        .gal-item:hover .gal-overlay {
+            opacity: 1;
+        }
+
+        .gal-item:hover .ph {
+            transform: scale(1.06);
+        }
+
+        /* ===== TESTIMONI ===== */
+        .testi {
+            background: var(--highlight);
+            padding: 90px 0;
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .testi-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(193, 145, 139, 0.4);
+        }
+
+        .stars {
+            color: #F4B400;
+            font-size: 14px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .testi-card p.quote {
+            font-size: 14.5px;
+            color: var(--ink);
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        .testi-person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .testi-person .name {
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .testi-person .role {
+            font-size: 11.5px;
+            color: var(--ink-soft);
+        }
+
+        /* ===== BLOG ===== */
+        .blog {
+            padding: 90px 0;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .blog-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(193, 145, 139, 0.4);
+            transition: transform .25s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .blog-photo {
+            height: 130px;
+            background: linear-gradient(135deg, #F6E8D8, #F0C9A0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .blog-body {
+            padding: 18px;
+        }
+
+        .blog-cat {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .blog-body h5 {
+            font-size: 14.5px;
+            margin: 8px 0 6px;
+            line-height: 1.4;
+        }
+
+        .blog-date {
+            font-size: 11.5px;
+            color: var(--ink-soft);
+            margin-bottom: 12px;
+        }
+
+        .blog-link {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .blog-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== CTA ===== */
+        .cta-final {
+            background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-final h2 {
+            color: #fff;
+            font-size: 32px;
+            max-width: 640px;
+            margin: 0 auto 16px;
+        }
+
+        .cta-final p {
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 480px;
+            margin: 0 auto 32px;
+            font-size: 15px;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--footer-bg);
+            color: #C9B8A8;
+            padding: 70px 0 26px;
+        }
+
+        .foot-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            padding-bottom: 44px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .foot-brand .brand {
+            margin-bottom: 14px;
+        }
+
+        .foot-brand p {
+            font-size: 13.5px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+            max-width: 280px;
+        }
+
+        .foot-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .foot-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #fff;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .foot-social a:hover {
+            background: var(--secondary);
+        }
+
+        footer h5 {
+            color: #fff;
+            font-size: 14.5px;
+            margin-bottom: 18px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 10px;
+            font-size: 13.5px;
+        }
+
+        footer ul li a {
+            text-decoration: none;
+            color: #C9B8A8;
+            transition: .2s;
+        }
+
+        footer ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .foot-contact li {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .newsletter-box {
+            display: flex;
+            margin-top: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .newsletter-box input {
+            flex: 1;
+            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 11px 14px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .newsletter-box button {
+            border: none;
+            background: var(--cta);
+            color: #fff;
+            padding: 0 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .foot-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 22px;
+            font-size: 12.5px;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #8F7A6E;
+        }
+
+        /* ===== FLOATING WA ===== */
+        .float-wa {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 300;
+            background: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+            font-size: 28px;
+            animation: pulse 2.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(37, 211, 102, 0.6);
+            }
+
+            70% {
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), 0 0 0 14px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:980px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p.lead {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions,
+            .hero-stats-row {
+                justify-content: center;
+            }
+
+            .adv-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .prod-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline {
+                grid-template-columns: repeat(4, 1fr);
+                row-gap: 30px;
+            }
+
+            .timeline::before {
+                display: none;
+            }
+
+            .gal-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+
+            .testi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .foot-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            nav.links {
+                display: none;
+            }
+        }
+
+        @media(max-width:560px) {
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .adv-grid,
+            .prod-grid,
+            .blog-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gal-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .foot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="siteHeader">
+        <div class="container nav-wrap">
+            <a href="#home" class="brand">
+                <div class="brand-mark"><img src="asset/logo.png" alt="Jamur Lembur Logo"></div>
+            </a>
+            <nav class="links">
+                <a href="#home">Home</a>
+                <a href="#tentang">Tentang Kami</a>
+                <a href="#produk">Produk</a>
+                <a href="#budidaya">Budidaya</a>
+                <a href="#galeri">Galeri</a>
+                <a href="#testimoni">Testimoni</a>
+                <a href="#blog">Blog</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+            <div class="nav-right">
+                <button class="icon-btn" aria-label="Cari">🔍</button>
+                <a class="icon-btn"
+                    href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20tanya-tanya."
+                    target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+                <button class="mobile-toggle" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-text reveal">
+                <span class="eyebrow">🌿 Fresh From Our Farm</span>
+                <h1>Jamur Tiram Segar<br>Berkualitas <span class="accent">Premium</span></h1>
+                <p class="lead">Dipanen setiap hari langsung dari kumbung dengan kualitas terbaik, untuk rumah tangga,
+                    restoran, UMKM, dan distributor.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary"
+                        href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20order."
+                        target="_blank" rel="noopener">🛒 Pesan Sekarang</a>
+                    <a class="btn btn-outline-white" href="#produk">Lihat Produk</a>
+                </div>
+                <div class="hero-stats-row">
+                    <div>
+                        <div class="num">Harian</div>
+                        <div class="lbl">Panen Segar</div>
+                    </div>
+                    <div>
+                        <div class="num">6+</div>
+                        <div class="lbl">Varian Produk</div>
+                    </div>
+                    <div>
+                        <div class="num">100%</div>
+                        <div class="lbl">Tanpa Pengawet</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual reveal">
+                <div class="glow"></div>
+                <span class="badge-fresh">🌱 Fresh Today</span>
+                <img src="asset/homepage.png" alt="Jamur Lembur — Jamur Tiram Segar & Premium" class="hero-image">
+            </div>
+        </div>
+        <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+    </section>
+
+    <!-- ===== KEUNGGULAN ===== -->
+    <section class="keunggulan">
+        <div class="container">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Keunggulan Kami</span>
+                <h2>Kenapa Pilih Jamur Lembur?</h2>
+            </div>
+            <div class="adv-grid">
+                <div class="adv-card reveal">
+                    <div class="adv-ico">🍄</div>
+                    <h4>Fresh Harvest</h4>
+                    <p>Dipanen setiap hari langsung dari kumbung sebelum dikirim ke tanganmu.</p>
+                </div>
+                <div class="adv-card reveal">
+                    <div class="adv-ico">🚚</div>
+                    <h4>Fast Delivery</h4>
+                    <p>Proses pesan cepat lewat WhatsApp, pengiriman gesit ke lokasi kamu.</p>
+                </div>
+                <div class="adv-card reveal">
+                    <div class="adv-ico">🌱</div>
+                    <h4>Organic Quality</h4>
+                    <p>Dibudidayakan secara alami tanpa bahan kimia berbahaya.</p>
+                </div>
+                <div class="adv-card reveal">
+                    <div class="adv-ico">🏆</div>
+                    <h4>Premium Grade</h4>
+                    <p>Setiap batch melalui seleksi kualitas sebelum sampai ke pelanggan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUK ===== -->
+    <section class="produk" id="produk">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Produk Unggulan</span>
+                <h2>Jamur Segar & Camilan Crispy Andalan</h2>
+                <p>Dari jamur tiram mentah untuk dapurmu, sampai camilan crispy lima rasa untuk teman santai.</p>
+            </div>
+            <div class="prod-grid">
+
+                <div class="prod-card reveal">
+                    <div class="prod-photo"><span class="prod-badge">Fresh Today</span>
+                        <img src="asset/jamurmentah.png" alt="Jamur Tiram Mentah" class="prod-img">
+                    </div>
+                    <div class="prod-body">
+                        <h4>Jamur Tiram Mentah</h4>
+                        <p class="desc">Jamur tiram putih segar, dipanen sesuai pesanan, siap olah untuk masakan harian.
+                        </p>
+                        <div class="prod-foot">
+                            <div class="prod-price">Rp15.000 <span>/ kg</span></div>
+                            <a class="prod-link"
+                                href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20pesan%20Jamur%20Tiram%20Mentah.%20Jumlah%3A%20___kg"
+                                target="_blank" rel="noopener">Pesan →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prod-card reveal">
+                    <div class="prod-photo" style="background:linear-gradient(135deg,#F3E6D8,#E4C9A6);"><span
+                            class="prod-badge" style="background:var(--accent);">Best Seller</span>
+                        <img src="asset/jamurcrispy.png" alt="Crispy Original" class="prod-img">
+                    </div>
+                    <div class="prod-body">
+                        <h4>Crispy Original</h4>
+                        <p class="desc">Rasa gurih asli jamur crispy renyah tanpa pedas, favorit semua umur.</p>
+                        <div class="prod-foot">
+                            <div class="prod-price">Rp10.000 <span>/ pack</span></div>
+                            <a class="prod-link"
+                                href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20pesan%20Crispy%20varian%20Original."
+                                target="_blank" rel="noopener">Pesan →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prod-card reveal">
+                    <div class="prod-photo" style="background:linear-gradient(135deg,#FBE3E1,#F3B6B0);"><span
+                            class="prod-badge" style="background:#C0392B;">Pedas Manis</span>
+                        <img src="asset/jamurcrispy.png" alt="Balado Pedas Manis" class="prod-img">
+                    </div>
+                    <div class="prod-body">
+                        <h4>Balado Pedas Manis</h4>
+                        <p class="desc">Perpaduan manis dan pedas balado yang seimbang di lidah.</p>
+                        <div class="prod-foot">
+                            <div class="prod-price">Rp10.000 <span>/ pack</span></div>
+                            <a class="prod-link"
+                                href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20pesan%20Crispy%20varian%20Balado%20Pedas%20Manis."
+                                target="_blank" rel="noopener">Pesan →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prod-card reveal">
+                    <div class="prod-photo" style="background:linear-gradient(135deg,#FCE9D6,#F7C889);"><span
+                            class="prod-badge" style="background:#E08A1E;">Extra Pedas</span>
+                        <img src="asset/jamurcrispy.png" alt="Balado Extra Pedas" class="prod-img">
+                    </div>
+                    <div class="prod-body">
+                        <h4>Balado Extra Pedas</h4>
+                        <p class="desc">Balado ektra pedas, sensasi pedas menggigit disetiap gigitan.</p>
+                        <div class="prod-foot">
+                            <div class="prod-price">Rp10.000 <span>/ pack</span></div>
+                            <a class="prod-link"
+                                href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20pesan%20Crispy%20varian%20Balado%20Extra%20Pedas."
+                                target="_blank" rel="noopener">Pesan →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prod-card reveal">
+                    <div class="prod-photo" style="background:linear-gradient(135deg,#E9E1D8,#C7B6A4);"><span
+                            class="prod-badge" style="background:var(--accent);">Gurih Smoky</span>
+                        <img src="asset/jamurcrispy.png" alt="Sapi Panggang" class="prod-img">
+                    </div>
+                    <div class="prod-body">
+                        <h4>Sapi Panggang</h4>
+                        <p class="desc">Aroma smoky gurih ala daging panggang yang nempel di lidah.</p>
+                        <div class="prod-foot">
+                            <div class="prod-price">Rp10.000 <span>/ pack</span></div>
+                            <a class="prod-link"
+                                href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20pesan%20Crispy%20varian%20Sapi%20Panggang."
+                                target="_blank" rel="noopener">Pesan →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prod-card reveal">
+                    <div class="prod-photo" style="background:linear-gradient(135deg,#FBE7D3,#F0B06A);"><span
+                            class="prod-badge" style="background:#B5651D;">Manis Smoky</span>
+                        <img src="asset/jamurcrispy.png" alt="Barbeque" class="prod-img">
+                    </div>
+                    <div class="prod-body">
+                        <h4>Barbeque</h4>
+                        <p class="desc">Manis smoky khas saus BBQ, camilan santai untuk sore-sore.</p>
+                        <div class="prod-foot">
+                            <div class="prod-price">Rp10.000 <span>/ pack</span></div>
+                            <a class="prod-link"
+                                href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20pesan%20Crispy%20varian%20Barbeque."
+                                target="_blank" rel="noopener">Pesan →</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TENTANG KAMI ===== -->
+    <section class="about" id="tentang">
+        <div class="container about-grid">
+            <div class="about-photo reveal">
+                <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="220" rx="70" ry="10" fill="rgba(0,0,0,0.15)" />
+                    <circle cx="100" cy="80" r="34" fill="#F3D2B3" />
+                    <path d="M66 70 Q100 40 134 70 Q134 55 100 50 Q66 55 66 70 Z" fill="#3E2723" />
+                    <path d="M60 220 Q60 140 100 130 Q140 140 140 220 Z" fill="#FBFBFA" />
+                    <rect x="78" y="150" width="44" height="55" rx="8" fill="#FCC047" />
+                    <circle cx="90" cy="165" r="7" fill="#F7EFE2" />
+                    <circle cx="108" cy="172" r="6" fill="#EADFCB" />
+                    <circle cx="96" cy="185" r="6.5" fill="#F7EFE2" />
+                </svg>
+            </div>
+            <div class="about-copy">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Tentang Kami</span>
+                    <h2>Tentang Farm Kami</h2>
+                </div>
+                <p class="body-text reveal">Jamur Lembur adalah usaha budidaya jamur tiram rumahan yang tumbuh dari
+                    kecintaan pada pertanian sehat. Kami mengelola kumbung sendiri, memanen setiap hari, dan mengolah
+                    sebagian hasil panen menjadi camilan crispy renyah — semua dikerjakan dengan standar kebersihan dan
+                    kualitas yang konsisten.</p>
+                <div class="stat-grid reveal">
+                    <div class="stat-item">
+                        <div class="num">3+</div>
+                        <div class="lbl">Tahun Pengalaman</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num">50+</div>
+                        <div class="lbl">Mitra & Reseller</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num">2 Ton</div>
+                        <div class="lbl">Produksi Bulanan</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="num">95%</div>
+                        <div class="lbl">Pelanggan Puas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why">
+        <div class="container">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Mengapa Memilih Kami</span>
+                <h2>Komitmen Kami untuk Kualitas</h2>
+            </div>
+
+            <div class="why-grid reveal">
+                <!-- Item 1 -->
+                <div class="why-card">
+                    <div class="why-icon">🔍</div>
+                    <div class="why-content">
+                        <span class="num-tag">KONTROL KUALITAS</span>
+                        <h3>Setiap Batch Diperiksa Teliti</h3>
+                        <p>Kami memeriksa tekstur, warna, dan kesegaran jamur sebelum dikemas.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="why-card">
+                    <div class="why-icon">🗓️</div>
+                    <div class="why-content">
+                        <span class="num-tag">PANEN HARIAN</span>
+                        <h3>Selalu Segar Setiap Hari</h3>
+                        <p>Panen dilakukan setiap hari agar stok sampai dalam kondisi terbaik.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="why-card">
+                    <div class="why-icon">📦</div>
+                    <div class="why-content">
+                        <span class="num-tag">PENGEMASAN HIGIENIS</span>
+                        <h3>Standar Bersih & Rapi</h3>
+                        <p>Kemasan food grade menjaga kesegaran dan kerenyahan produk kami.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="why-card">
+                    <div class="why-icon">🚀</div>
+                    <div class="why-content">
+                        <span class="num-tag">DISTRIBUSI CEPAT</span>
+                        <h3>Pesanan Diproses Gesit</h3>
+                        <p>Order via WhatsApp diproses cepat tanpa harus menunggu lama.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="why-card">
+                    <div class="why-icon">💰</div>
+                    <div class="why-content">
+                        <span class="num-tag">HARGA KOMPETITIF</span>
+                        <h3>Kualitas Premium, Harga Oke</h3>
+                        <p>Harga bersahabat tersedia untuk rumah tangga maupun reseller.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="why-card">
+                    <div class="why-icon">🤝</div>
+                    <div class="why-content">
+                        <span class="num-tag">PELAYANAN RAMAH</span>
+                        <h3>Chat Langsung Dibalas</h3>
+                        <p>Tim kami siap membantu menjawab pertanyaan Anda via WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROSES BUDIDAYA ===== -->
+    <section class="budidaya" id="budidaya">
+        <div class="container">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Proses Budidaya</span>
+                <h2 style="color: white !important;">Dari Bibit Hingga Sampai ke Tanganmu</h2>
+            </div>
+            <div class=" timeline">
+                <div class="tl-step reveal">
+                    <div class="tl-dot">🌾</div>
+                    <h5>Bibit</h5>
+                    <p>Bibit unggul</p>
+                </div>
+                <div class="tl-step reveal">
+                    <div class="tl-dot">🧫</div>
+                    <h5>Inkubasi</h5>
+                    <p>Baglog disemai</p>
+                </div>
+                <div class="tl-step reveal">
+                    <div class="tl-dot">💧</div>
+                    <h5>Perawatan</h5>
+                    <p>Suhu & kelembapan</p>
+                </div>
+                <div class="tl-step reveal">
+                    <div class="tl-dot">🍄</div>
+                    <h5>Panen</h5>
+                    <p>Dipetik matang</p>
+                </div>
+                <div class="tl-step reveal">
+                    <div class="tl-dot">🧺</div>
+                    <h5>Sortasi</h5>
+                    <p>Pilih kualitas terbaik</p>
+                </div>
+                <div class="tl-step reveal">
+                    <div class="tl-dot">📦</div>
+                    <h5>Pengemasan</h5>
+                    <p>Kemasan food grade</p>
+                </div>
+                <div class="tl-step reveal">
+                    <div class="tl-dot">🚚</div>
+                    <h5>Pengiriman</h5>
+                    <p>Sampai ke tanganmu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALERI ===== -->
+    <section class="galeri" id="galeri">
+        <div class="container">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Galeri</span>
+                <h2>Momen di Balik Setiap Panen</h2>
+            </div>
+            <div class="gal-grid">
+                <div class="gal-item reveal">
+                    <div class="ph"><span>🌱</span></div>
+                    <div class="gal-overlay">Budidaya</div>
+                </div>
+                <div class="gal-item reveal">
+                    <div class="ph"><span>🍄</span></div>
+                    <div class="gal-overlay">Panen</div>
+                </div>
+                <div class="gal-item reveal">
+                    <div class="ph"><span>📦</span></div>
+                    <div class="gal-overlay">Packing</div>
+                </div>
+                <div class="gal-item reveal">
+                    <div class="ph"><span>🚚</span></div>
+                    <div class="gal-overlay">Pengiriman</div>
+                </div>
+                <div class="gal-item reveal">
+                    <div class="ph"><span>🏡</span></div>
+                    <div class="gal-overlay">Greenhouse</div>
+                </div>
+                <div class="gal-item reveal">
+                    <div class="ph"><span>🥡</span></div>
+                    <div class="gal-overlay">Produk Jadi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONI ===== -->
+    <section class="testi" id="testimoni">
+        <div class="container">
+            <div class="section-head center reveal">
+                <span class="eyebrow">Testimoni</span>
+                <h2>Kata Mereka Tentang Jamur Lembur</h2>
+            </div>
+            <div class="testi-grid">
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">Jamurnya selalu segar, kualitas premium. Langganan tiap minggu buat warung saya.
+                    </p>
+                    <div class="testi-person">
+                        <div class="avatar">R</div>
+                        <div>
+                            <div class="name">Rina</div>
+                            <div class="role">Pemilik Warung Makan</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">Crispy Balado Extra Pedasnya juara, renyah dan pedasnya nagih banget.</p>
+                    <div class="testi-person">
+                        <div class="avatar">D</div>
+                        <div>
+                            <div class="name">Dimas</div>
+                            <div class="role">Pelanggan Setia</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">Respon chat WA cepat, pengiriman rapi. Cocok buat stok reseller saya.</p>
+                    <div class="testi-person">
+                        <div class="avatar">S</div>
+                        <div>
+                            <div class="name">Siti</div>
+                            <div class="role">Reseller</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG ===== -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">Blog</span>
+                <h2>Cerita & Tips Seputar Jamur</h2>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card reveal">
+                    <div class="blog-photo">🍄</div>
+                    <div class="blog-body">
+                        <div class="blog-cat">Kesehatan</div>
+                        <h5>Manfaat Jamur Tiram untuk Tubuh</h5>
+                        <div class="blog-date">28 Juni 2026</div>
+                        <a class="blog-link" href="#">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+                <div class="blog-card reveal">
+                    <div class="blog-photo">❄️</div>
+                    <div class="blog-body">
+                        <div class="blog-cat">Tips</div>
+                        <h5>Cara Menyimpan Jamur Agar Tahan Lama</h5>
+                        <div class="blog-date">20 Juni 2026</div>
+                        <a class="blog-link" href="#">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+                <div class="blog-card reveal">
+                    <div class="blog-photo">🍲</div>
+                    <div class="blog-body">
+                        <div class="blog-cat">Resep</div>
+                        <h5>3 Resep Simpel Olahan Jamur Tiram</h5>
+                        <div class="blog-date">12 Juni 2026</div>
+                        <a class="blog-link" href="#">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+                <div class="blog-card reveal">
+                    <div class="blog-photo">🌾</div>
+                    <div class="blog-body">
+                        <div class="blog-cat">Budidaya</div>
+                        <h5>Mengenal Proses Budidaya Jamur Tiram</h5>
+                        <div class="blog-date">3 Juni 2026</div>
+                        <a class="blog-link" href="#">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA FINAL ===== -->
+    <section class="cta-final">
+        <div class="container reveal">
+            <h2>Siap Mendapatkan Jamur Tiram Segar Hari Ini?</h2>
+            <p>Chat langsung, sebutkan produk dan jumlah pesanan, kami proses secepatnya.</p>
+            <div class="cta-actions">
+                <a class="btn btn-white"
+                    href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20order."
+                    target="_blank" rel="noopener">🛒 Pesan Sekarang</a>
+                <a class="btn btn-outline-white"
+                    href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20tanya-tanya."
+                    target="_blank" rel="noopener">📞 Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="foot-grid">
+                <div class="foot-brand">
+                    <div class="brand">
+                        <div class="brand-mark"><img src="asset/logo.png" alt="Jamur Lembur Logo"></div>
+                    </div>
+                    <p>Jamur tiram segar dan camilan crispy, dipanen dan diolah langsung dari kumbung kami dengan
+                        standar kebersihan terjaga.</p>
+                    <div class="foot-social">
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="https://wa.me/6282213838327" target="_blank" rel="noopener"
+                            aria-label="WhatsApp">💬</a>
+                    </div>
+                </div>
+                <div>
+                    <h5>Menu Cepat</h5>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#tentang">Tentang Kami</a></li>
+                        <li><a href="#produk">Produk</a></li>
+                        <li><a href="#galeri">Galeri</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Kontak</h5>
+                    <ul class="foot-contact">
+                        <li>📍 Dusun Bodoloa, Bongkok, Kec. Paseh, Kabupaten Sumedang, Jawa Barat 45381</li>
+                        <li>📞 <a href="tel:+6282213838327">0822-1383-8327</a></li>
+                        <li>
+                            <img src="asset/icons8-instagram-logo-32.png" alt="Instagram" width="18" height="18">
+                            <a href="https://instagram.com/jamurlembur" target="_blank" rel="noopener noreferrer">
+                                @jamurlembur
+                            </a>
+                        </li>
+                        <li>🕒 Setiap hari, 08.00–18.00</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Newsletter</h5>
+                    <p style="font-size:13px; margin-bottom:4px;">Dapat info promo & varian baru.</p>
+                    <div class="newsletter-box">
+                        <input type="email" placeholder="Email kamu">
+                        <button type="button">Kirim</button>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>© 2026 Jamur Lembur. Semua hak dilindungi.</span>
+                <span>Dibuat dengan 🌱 untuk pecinta jamur tiram.</span>
+            </div>
+        </div>
+    </footer>
+
+    <a class="float-wa" href="https://wa.me/6282213838327?text=Halo%20Jamur%20Lembur%2C%20saya%20mau%20order."
+        target="_blank" rel="noopener" aria-label="Pesan via WhatsApp">💬</a>
+
+    <script>
+        const header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        const revealEls = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealEls.forEach(el => io.observe(el));
+    </script>
+
+</body>
+
+</html>
