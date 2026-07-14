@@ -1262,6 +1262,250 @@
             }
         }
 
+        /* ===== SEARCH OVERLAY ===== */
+        .search-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(42, 14, 8, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 14vh;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .35s ease, visibility .35s ease;
+        }
+
+        .search-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .search-box {
+            width: 90%;
+            max-width: 620px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            transform: translateY(30px) scale(0.96);
+            transition: transform .4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .search-overlay.active .search-box {
+            transform: translateY(0) scale(1);
+        }
+
+        .search-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(193, 145, 139, 0.25);
+        }
+
+        .search-header .search-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+            opacity: 0.6;
+        }
+
+        .search-header input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: var(--ink);
+            background: transparent;
+        }
+
+        .search-header input::placeholder {
+            color: var(--ink-soft);
+            opacity: 0.6;
+        }
+
+        .search-close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid rgba(193, 145, 139, 0.3);
+            background: rgba(246, 232, 216, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .2s;
+            color: var(--ink-soft);
+            flex-shrink: 0;
+        }
+
+        .search-close-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .search-results-info {
+            padding: 14px 24px;
+            font-size: 13px;
+            color: var(--ink-soft);
+            border-bottom: 1px solid rgba(193, 145, 139, 0.15);
+            display: none;
+        }
+
+        .search-results-info.visible {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-results-info .result-count {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .search-nav-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .search-nav-btns button {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(193, 145, 139, 0.3);
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--ink);
+            transition: .2s;
+        }
+
+        .search-nav-btns button:hover {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: #fff;
+        }
+
+        .search-results-list {
+            max-height: 340px;
+            overflow-y: auto;
+            padding: 8px 0;
+        }
+
+        .search-results-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .search-results-list::-webkit-scrollbar-thumb {
+            background: rgba(193, 145, 139, 0.3);
+            border-radius: 10px;
+        }
+
+        .search-result-item {
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: background .15s;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .search-result-item:hover,
+        .search-result-item.active {
+            background: rgba(246, 232, 216, 0.6);
+        }
+
+        .search-result-item .result-section {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .search-result-item .result-text {
+            font-size: 14px;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        .search-result-item .result-text mark {
+            background: rgba(252, 192, 71, 0.4);
+            color: var(--ink);
+            padding: 1px 3px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .search-footer {
+            padding: 12px 24px;
+            border-top: 1px solid rgba(193, 145, 139, 0.15);
+            font-size: 11.5px;
+            color: var(--ink-soft);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            opacity: 0.7;
+        }
+
+        .search-footer kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 20px;
+            padding: 0 5px;
+            background: rgba(246, 232, 216, 0.6);
+            border: 1px solid rgba(193, 145, 139, 0.3);
+            border-radius: 4px;
+            font-size: 10px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: var(--ink-soft);
+        }
+
+        .search-empty {
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--ink-soft);
+            font-size: 14px;
+            display: none;
+        }
+
+        .search-empty.visible {
+            display: block;
+        }
+
+        .search-empty .empty-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        /* highlight on page */
+        .search-highlight {
+            background: rgba(252, 192, 71, 0.45) !important;
+            color: inherit !important;
+            padding: 2px 0;
+            border-radius: 3px;
+            box-shadow: 0 0 0 2px rgba(252, 192, 71, 0.3);
+            scroll-margin-top: 120px;
+        }
+
+        .search-highlight.current {
+            background: rgba(181, 39, 23, 0.25) !important;
+            box-shadow: 0 0 0 3px rgba(181, 39, 23, 0.35);
+        }
+
         /* ===== RESPONSIVE ===== */
         @media(max-width:980px) {
             .hero-grid {
@@ -1381,6 +1625,34 @@
             </div>
         </div>
     </header>
+
+    <!-- ===== SEARCH OVERLAY ===== -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <div class="search-header">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Cari di Jamur Lembur..." autocomplete="off">
+                <button class="search-close-btn" id="searchCloseBtn" aria-label="Tutup">✕</button>
+            </div>
+            <div class="search-results-info" id="searchResultsInfo">
+                <span><span class="result-count" id="resultCount">0</span> hasil ditemukan</span>
+                <div class="search-nav-btns">
+                    <button id="searchPrev" aria-label="Sebelumnya">▲</button>
+                    <button id="searchNext" aria-label="Selanjutnya">▼</button>
+                </div>
+            </div>
+            <div class="search-results-list" id="searchResultsList"></div>
+            <div class="search-empty" id="searchEmpty">
+                <div class="empty-icon">🔎</div>
+                <p>Tidak ada hasil yang cocok</p>
+            </div>
+            <div class="search-footer">
+                <span><kbd>ESC</kbd> untuk tutup</span>
+                <span><kbd>↑</kbd><kbd>↓</kbd> navigasi</span>
+                <span><kbd>Enter</kbd> pilih</span>
+            </div>
+        </div>
+    </div>
 
     <!-- ===== HERO ===== -->
     <section class="hero" id="home">
@@ -1950,6 +2222,268 @@
             });
         }, { threshold: 0.15 });
         revealEls.forEach(el => io.observe(el));
+
+        // ===== SEARCH FUNCTIONALITY =====
+        (function () {
+            const overlay = document.getElementById('searchOverlay');
+            const input = document.getElementById('searchInput');
+            const closeBtn = document.getElementById('searchCloseBtn');
+            const searchBtn = document.querySelector('button.icon-btn[aria-label="Cari"]');
+            const resultsInfo = document.getElementById('searchResultsInfo');
+            const resultCount = document.getElementById('resultCount');
+            const resultsList = document.getElementById('searchResultsList');
+            const searchEmpty = document.getElementById('searchEmpty');
+            const prevBtn = document.getElementById('searchPrev');
+            const nextBtn = document.getElementById('searchNext');
+
+            let highlights = [];
+            let currentIdx = -1;
+            let debounceTimer = null;
+
+            // Searchable sections config
+            const searchSections = [
+                { selector: '.hero', label: 'Home' },
+                { selector: '.keunggulan', label: 'Keunggulan' },
+                { selector: '.produk', label: 'Produk' },
+                { selector: '.about', label: 'Tentang Kami' },
+                { selector: '.why', label: 'Mengapa Kami' },
+                { selector: '.budidaya', label: 'Budidaya' },
+                { selector: '.testi', label: 'Testimoni' },
+                { selector: '.blog', label: 'Blog' },
+                { selector: '.cta-final', label: 'CTA' },
+                { selector: 'footer', label: 'Kontak' },
+            ];
+
+            function openSearch() {
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => input.focus(), 100);
+            }
+
+            function closeSearch() {
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+                input.value = '';
+                clearHighlights();
+                clearResults();
+            }
+
+            function clearHighlights() {
+                document.querySelectorAll('.search-highlight').forEach(mark => {
+                    const parent = mark.parentNode;
+                    parent.replaceChild(document.createTextNode(mark.textContent), mark);
+                    parent.normalize();
+                });
+                highlights = [];
+                currentIdx = -1;
+            }
+
+            function clearResults() {
+                resultsList.innerHTML = '';
+                resultsInfo.classList.remove('visible');
+                searchEmpty.classList.remove('visible');
+            }
+
+            function escapeRegex(str) {
+                return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function getParentSection(node) {
+                let el = node.nodeType === 3 ? node.parentElement : node;
+                for (const sec of searchSections) {
+                    const sectionEl = document.querySelector(sec.selector);
+                    if (sectionEl && sectionEl.contains(el)) {
+                        return sec;
+                    }
+                }
+                return { selector: 'body', label: 'Halaman' };
+            }
+
+            function getSurroundingText(node, query) {
+                // Get the text of the parent element for context
+                let parent = node.parentElement;
+                // Go up a few levels for better context
+                for (let i = 0; i < 2 && parent && parent.parentElement; i++) {
+                    if (parent.textContent.length > 30) break;
+                    parent = parent.parentElement;
+                }
+                let text = parent.textContent.trim().replace(/\s+/g, ' ');
+                if (text.length > 120) {
+                    const idx = text.toLowerCase().indexOf(query.toLowerCase());
+                    const start = Math.max(0, idx - 40);
+                    const end = Math.min(text.length, idx + query.length + 40);
+                    text = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+                }
+                return text;
+            }
+
+            function highlightText(query) {
+                if (!query || query.length < 2) return;
+
+                const regex = new RegExp(escapeRegex(query), 'gi');
+                // Skip search overlay, header, script, style
+                const skipSelectors = ['#searchOverlay', 'header', 'script', 'style', '.float-wa'];
+
+                function walkNode(node) {
+                    if (node.nodeType === 3) { // Text node
+                        const text = node.textContent;
+                        if (!regex.test(text)) return;
+                        regex.lastIndex = 0;
+
+                        const frag = document.createDocumentFragment();
+                        let lastIdx = 0;
+                        let match;
+                        while ((match = regex.exec(text)) !== null) {
+                            if (match.index > lastIdx) {
+                                frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+                            }
+                            const mark = document.createElement('mark');
+                            mark.className = 'search-highlight';
+                            mark.textContent = match[0];
+                            frag.appendChild(mark);
+                            highlights.push(mark);
+                            lastIdx = regex.lastIndex;
+                        }
+                        if (lastIdx < text.length) {
+                            frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+                        }
+                        node.parentNode.replaceChild(frag, node);
+                    } else if (node.nodeType === 1) {
+                        // Skip certain elements
+                        for (const sel of skipSelectors) {
+                            if (node.matches && node.matches(sel)) return;
+                        }
+                        // Don't recurse into already-highlighted marks
+                        if (node.classList && node.classList.contains('search-highlight')) return;
+
+                        const children = Array.from(node.childNodes);
+                        children.forEach(child => walkNode(child));
+                    }
+                }
+
+                walkNode(document.body);
+            }
+
+            function buildResultsList(query) {
+                resultsList.innerHTML = '';
+                if (highlights.length === 0) return;
+
+                // Deduplicate by parent section + surrounding text
+                const seen = new Set();
+                highlights.forEach((mark, idx) => {
+                    const sec = getParentSection(mark);
+                    const text = getSurroundingText(mark, query);
+                    const key = sec.label + '||' + text;
+                    if (seen.has(key)) return;
+                    seen.add(key);
+
+                    const item = document.createElement('div');
+                    item.className = 'search-result-item';
+                    item.dataset.index = idx;
+
+                    // Highlight the query in the surrounding text
+                    const highlightedText = text.replace(
+                        new RegExp(escapeRegex(query), 'gi'),
+                        match => `<mark>${match}</mark>`
+                    );
+
+                    item.innerHTML = `
+                        <span class="result-section">${sec.label}</span>
+                        <span class="result-text">${highlightedText}</span>
+                    `;
+
+                    item.addEventListener('click', () => {
+                        goToResult(idx);
+                        closeSearch();
+                    });
+
+                    resultsList.appendChild(item);
+                });
+            }
+
+            function goToResult(idx) {
+                if (highlights.length === 0) return;
+
+                // Remove current class
+                if (currentIdx >= 0 && highlights[currentIdx]) {
+                    highlights[currentIdx].classList.remove('current');
+                }
+
+                currentIdx = ((idx % highlights.length) + highlights.length) % highlights.length;
+                const mark = highlights[currentIdx];
+                mark.classList.add('current');
+                mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // Update result items active state
+                resultsList.querySelectorAll('.search-result-item').forEach(item => {
+                    item.classList.toggle('active', parseInt(item.dataset.index) === currentIdx);
+                });
+            }
+
+            function doSearch(query) {
+                clearHighlights();
+                clearResults();
+
+                query = query.trim();
+                if (query.length < 2) return;
+
+                highlightText(query);
+
+                if (highlights.length > 0) {
+                    resultCount.textContent = highlights.length;
+                    resultsInfo.classList.add('visible');
+                    searchEmpty.classList.remove('visible');
+                    buildResultsList(query);
+                    goToResult(0);
+                } else {
+                    resultsInfo.classList.remove('visible');
+                    searchEmpty.classList.add('visible');
+                }
+            }
+
+            // Event Listeners
+            searchBtn.addEventListener('click', openSearch);
+            closeBtn.addEventListener('click', closeSearch);
+
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) closeSearch();
+            });
+
+            input.addEventListener('input', () => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => doSearch(input.value), 300);
+            });
+
+            prevBtn.addEventListener('click', () => goToResult(currentIdx - 1));
+            nextBtn.addEventListener('click', () => goToResult(currentIdx + 1));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && overlay.classList.contains('active')) {
+                    closeSearch();
+                }
+                // Ctrl+K or Ctrl+F to open search
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    openSearch();
+                }
+                // Arrow keys navigation when search is open
+                if (overlay.classList.contains('active')) {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        goToResult(currentIdx + 1);
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        goToResult(currentIdx - 1);
+                    } else if (e.key === 'Enter' && highlights.length > 0) {
+                        e.preventDefault();
+                        closeSearch();
+                        if (highlights[currentIdx]) {
+                            highlights[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                }
+            });
+        })();
     </script>
 
 </body>
