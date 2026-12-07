@@ -5,166 +5,303 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamur Lembur — Jamur Tiram Segar & Crispy Premium</title>
 <meta name="description" content="Jamur tiram segar dipanen setiap hari dan camilan jamur crispy 5 rasa dari kumbung Jamur Lembur, Sumedang. Pesan cepat via WhatsApp.">
+<meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="asset/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
-/* Design: forest green + cream + amber, e-commerce density with farm warmth */
-:root{--g9:#14291d;--g8:#1f3d2b;--g6:#2f6b45;--g1:#e7f1ea;--cream:#faf6ef;--paper:#fff;--ink:#1b1f1c;--mute:#5f6b63;--line:#e6e1d6;--amber:#e8a13a;--amber2:#fff3df;--red:#d9472b;--r:16px;--sh:0 10px 30px -12px rgba(20,41,29,.25)}
+/* Design: minimal — warm paper, one deep green, one amber accent, hairlines instead of shadows */
+:root{--bg:#faf9f5;--paper:#fff;--ink:#141a16;--mute:#6b736d;--line:#e8e6df;--g:#1f4a34;--g2:#2d6a4a;--soft:#eef3ee;--amber:#d9942a;--red:#c9402a;--r:20px;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.serif{font-family:'Fraunces',Georgia,serif}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .2s,background .2s}.btn:active{transform:scale(.97)}
-.btn-p{background:var(--amber);color:var(--g9)}.btn-p:hover{box-shadow:0 8px 22px -6px rgba(232,161,58,.7)}.btn-g{background:var(--g8);color:#fff}.btn-g:hover{background:var(--g6)}.btn-o{border:1.5px solid currentColor}
-.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--g6);text-transform:uppercase;margin-bottom:8px}
-.h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--g9)}
-section{padding:80px 0}.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+::selection{background:var(--g);color:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.serif,.h2,.hero h1{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.015em}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .25s var(--ease),background .25s,color .25s,border-color .25s;will-change:transform}
+.btn:active{scale:.97}
+.btn-p{background:var(--g);color:#fff}.btn-p:hover{background:var(--g2)}
+.btn-o{border:1px solid var(--ink);color:var(--ink)}.btn-o:hover{background:var(--ink);color:#fff}
+.btn .ar{transition:transform .25s var(--ease)}.btn:hover .ar{transform:translateX(4px)}
+.eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--g2);text-transform:uppercase;margin-bottom:14px}
+.h2{font-size:clamp(30px,4.2vw,46px);line-height:1.12;color:var(--ink)}
+.lead{color:var(--mute);max-width:520px;margin-top:14px}
+section{padding:110px 0}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:8px}
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left;z-index:200}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:rgba(250,249,245,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.hd{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;flex-shrink:0}
+.logo img{height:34px;width:auto;border-radius:8px}
+nav.main ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:500;color:var(--mute)}
+nav.main a{position:relative;padding:6px 0;transition:color .2s;white-space:nowrap}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav.main a:hover,nav.main a.on{color:var(--ink)}nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
+.hact{display:flex;gap:4px;margin-left:auto;align-items:center}
+.search{position:relative}
+.search input{width:190px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 16px 0 40px;outline:none;font-size:14px;transition:width .4s var(--ease),border-color .2s}
+.search input:focus{width:280px;border-color:var(--g2)}
+.search .ic{position:absolute;left:14px;top:12px;color:var(--mute);pointer-events:none}
+.sugg{position:absolute;top:48px;right:0;width:320px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px -20px rgba(20,26,22,.25);overflow:hidden;display:none}
+.sugg.open{display:block;animation:pop .25s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.sugg button{display:flex;gap:12px;align-items:center;width:100%;padding:10px 14px;text-align:left;font-size:14px}.sugg button:hover,.sugg button.act{background:var(--soft)}
+.sugg img{width:38px;height:38px;object-fit:cover;border-radius:8px;background:var(--soft)}.sugg small{color:var(--mute)}
+.ibtn{position:relative;height:42px;width:42px;border-radius:50%;display:grid;place-items:center;transition:background .2s}.ibtn:hover{background:var(--soft)}
+.badge{position:absolute;top:3px;right:1px;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--g);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.6,1)}
+.badge.show{transform:scale(1)}.bump{animation:bump .45s}@keyframes bump{40%{transform:scale(1.2)}}
+@media(max-width:900px){nav.main{display:none}.hd{gap:12px}.search input{width:150px}.search input:focus{width:190px}}
+@media(max-width:560px){.logo span{display:none}.search input{width:120px}.wish-h{display:none}}
+
+/* HERO */
+.hero{padding:48px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,30%),rgba(217,148,42,.13),transparent 70%);pointer-events:none;transition:background .1s}
+.hero-g{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;position:relative}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--mute);border:1px solid var(--line);background:var(--paper);padding:6px 14px 6px 12px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:#aab}.dot.on{background:#2fb35a;box-shadow:0 0 0 0 rgba(47,179,90,.5);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(47,179,90,0)}100%{box-shadow:0 0 0 0 rgba(47,179,90,0)}}
+.hero h1{font-size:clamp(42px,6.2vw,76px);line-height:1.04;margin:26px 0 22px}
+.hero h1 em{font-style:italic;color:var(--g2)}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top}.hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards;animation-delay:calc(var(--i)*70ms + 100ms)}
+@keyframes up{to{transform:none}}
+.hero p.sub{color:var(--mute);font-size:18px;max-width:440px}
+.cta{display:flex;gap:12px;margin:34px 0 44px;flex-wrap:wrap}
+.hstats{display:flex;gap:0}.hstats div{padding-right:28px;margin-right:28px;border-right:1px solid var(--line)}.hstats div:last-child{border:0;margin:0;padding:0}
+.hstats b{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em}.hstats span{font-size:13px;color:var(--mute)}
+.hero-img{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,#e9e4d6,#cbbf9f)}
+.hero-img img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.glass{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(250,249,245,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+.glass small{display:block;color:var(--mute);font-size:12px}.glass b{font-weight:600}
+.cd{display:flex;gap:4px;align-items:center;font-weight:700;font-variant-numeric:tabular-nums;font-size:18px}.cd i{font-style:normal}.cd u{text-decoration:none;color:var(--mute)}
+@media(max-width:900px){.hero-g{grid-template-columns:1fr;gap:36px}.hero-img{aspect-ratio:5/4}section{padding:80px 0}}
+
+/* MARQUEE */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq div{display:inline-flex;gap:48px;animation:mq 32s linear infinite;padding-right:48px}.mq:hover div{animation-play-state:paused}
+.mq span{font-size:14px;color:var(--mute);display:inline-flex;align-items:center;gap:48px}.mq span::after{content:"✦";color:var(--amber);font-size:10px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* PRODUCTS */
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.tools{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;position:relative}
+.tabs button{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);transition:background .25s,color .25s}.tabs button:hover{color:var(--ink)}.tabs button.on{background:var(--ink);color:#fff}
+.sel{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--paper);padding:0 14px;font-size:13.5px;font-weight:500;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:36px 24px}
+.card{display:flex;flex-direction:column;animation:cin .6s var(--ease) backwards;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes cin{from{opacity:0;transform:translateY(18px)}}
+.pimg{aspect-ratio:4/5;background:var(--soft);border-radius:var(--r);position:relative;overflow:hidden;display:grid;place-items:center;font-size:64px;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .pimg img{transform:scale(1.06)}
+.tag{position:absolute;top:14px;left:14px;background:var(--paper);color:var(--ink);font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.06em;z-index:1}
+.tag.hot{background:var(--ink);color:#fff}.tag.fresh{background:var(--g);color:#fff}
+.heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;z-index:1;transition:transform .25s var(--ease)}.heart:hover{transform:scale(1.12)}
+.heart svg{transition:fill .2s,stroke .2s}.heart.on svg{fill:var(--red);stroke:var(--red)}.heart.on{animation:bump .45s}
+.qv{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:999px;padding:10px;font-size:13px;font-weight:600;opacity:0;transform:translateY(12px);transition:.35s var(--ease);z-index:1}
+.card:hover .qv,.qv:focus-visible{opacity:1;transform:none}
+.pb{padding:18px 4px 0;display:flex;flex-direction:column;gap:3px;flex:1}
+.cat{font-size:12px;color:var(--mute)}.pb h3{font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.pb p{font-size:13.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.spice{font-size:12px;color:var(--mute);margin-top:4px}.spice i{font-style:normal;letter-spacing:-2px}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.price{font-size:18px;font-weight:700;letter-spacing:-.01em}.price small{font-size:13px;color:var(--mute);font-weight:500}
+.add{width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:20px;line-height:1;transition:background .25s,color .25s,transform .25s var(--ease)}
+.add:hover{background:var(--ink);color:#fff;transform:rotate(90deg)}.add.ok{background:var(--g);border-color:var(--g);color:#fff;transform:none}
+.empty{grid-column:1/-1;text-align:center;padding:60px;color:var(--mute)}
+.fly{position:fixed;z-index:300;width:14px;height:14px;border-radius:50%;background:var(--g);pointer-events:none}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:28px 14px}.pb p{display:none}.qv{display:none}.price{font-size:16px}.add{width:38px;height:38px}}
+
+/* BUNDLE */
+#paket{padding-top:0}
+.bundle{background:var(--ink);color:#fff;border-radius:32px;padding:64px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.bundle .eyebrow{color:var(--amber)}
+.bundle h2{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(28px,3.8vw,42px);line-height:1.12;margin-bottom:16px;letter-spacing:-.015em}
+.bundle p{color:#a8b3ab;max-width:460px}
+.bprice{display:flex;align-items:baseline;gap:10px;margin:26px 0 24px}.bprice b{font-size:36px;letter-spacing:-.02em}.bprice span{color:#a8b3ab}
+.bundle .btn-p{background:#fff;color:var(--ink)}.bundle .btn-p:hover{background:var(--amber)}
+.flav{display:flex;flex-direction:column}
+.flav button{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.14);font-size:16px;font-weight:500;text-align:left;color:#d6ddd8;transition:padding .35s var(--ease),color .2s}
+.flav button:first-child{border-top:1px solid rgba(255,255,255,.14)}
+.flav button:hover{padding-left:14px;color:#fff}.flav small{color:#7f8b83;font-size:12px;font-weight:500}
+@media(max-width:800px){.bundle{grid-template-columns:1fr;padding:38px 26px;border-radius:26px}}
+
+/* WHY */
+.why-g{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.why{padding:34px 30px 34px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .4s var(--ease)}
+.why:hover{padding-left:14px}
+.why:not(:nth-child(3n+1)){padding-left:30px;border-left:1px solid var(--line)}.why:not(:nth-child(3n+1)):hover{padding-left:42px}
+.why small{font-size:12px;font-weight:600;color:var(--amber);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.why h3{font-size:19px;margin:10px 0 8px;font-weight:600;letter-spacing:-.01em}.why p{font-size:14.5px;color:var(--mute)}
+@media(max-width:900px){.why-g{grid-template-columns:1fr 1fr}.why:not(:nth-child(3n+1)){border-left:0;padding-left:0}.why:nth-child(even){padding-left:30px;border-left:1px solid var(--line)}.why:hover,.why:nth-child(even):hover{padding-left:inherit}}
+@media(max-width:560px){.why-g{grid-template-columns:1fr}.why:nth-child(even){border-left:0;padding-left:0}}
+
+/* PROCESS */
+#budidaya{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:64px;position:relative}
+.steps::before{content:"";position:absolute;top:19px;left:4%;right:4%;height:1px;background:#cdd8cf}
+.steps .bar{position:absolute;top:19px;left:4%;height:1px;width:0;background:var(--g);transition:width 2.4s var(--ease) .2s}
+.steps.in .bar{width:92%}
+.st{position:relative;z-index:1}
+.st .c{width:38px;height:38px;border-radius:50%;background:var(--bg);border:1px solid #cdd8cf;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:16px;transition:background .4s,color .4s,border-color .4s,transform .3s var(--ease);font-variant-numeric:tabular-nums}
+.steps.in .st .c{border-color:var(--g);color:var(--g)}.st:hover .c{background:var(--g);color:#fff;transform:scale(1.15)}
+.st b{display:block;font-size:15px;font-weight:600}.st span{font-size:13px;color:var(--mute);line-height:1.4;display:block;margin-top:2px}
+@media(max-width:900px){.steps{grid-template-columns:1fr;gap:0;max-width:420px;margin-top:40px}.steps::before,.steps .bar{display:none}.st{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid #d6e0d8}.st .c{margin:0;flex-shrink:0}}
+
+/* ABOUT */
+.ab{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.ab-img{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,#d7e1d8,#a9bfae);display:grid;place-items:center;font-size:80px;position:relative}
+.ab-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.ab-img:hover img{transform:scale(1.04)}
+.ab p{color:var(--mute);margin-top:20px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.num{padding:24px 0;border-bottom:1px solid var(--line)}.num:nth-child(odd){padding-right:20px;border-right:1px solid var(--line)}.num:nth-child(even){padding-left:28px}
+.num b{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:42px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}.num span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+@media(max-width:860px){.ab{grid-template-columns:1fr;gap:40px}.ab-img{aspect-ratio:16/10}}
+
+/* TESTIMONIALS */
+#testimoni{background:var(--paper);border-block:1px solid var(--line)}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:44px;padding:2px}.track::-webkit-scrollbar{display:none}
+.tc{flex:0 0 calc((100% - 40px)/3);min-width:0;scroll-snap-align:start;background:var(--bg);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:26px;transition:transform .4s var(--ease)}
+.tc:hover{transform:translateY(-4px)}
+.tc q{font-family:'Fraunces',Georgia,serif;font-size:19px;line-height:1.5;quotes:none;flex:1;letter-spacing:-.005em}
+.who{display:flex;gap:12px;align-items:center}.av{width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}.who b{font-size:14px;display:block;line-height:1.3}.who small{display:block;color:var(--mute);font-size:12.5px}
+.tnav{display:flex;gap:8px}.tnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:16px;transition:.25s var(--ease)}.tnav button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:900px){.tc{flex-basis:82%}}
+
+/* FAQ */
+.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
+details summary{list-style:none;cursor:pointer;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;letter-spacing:-.01em;transition:color .2s}
+details summary:hover{color:var(--g2)}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";flex-shrink:0;width:11px;height:11px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-3px,-3px);transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{color:var(--mute);padding:0 40px 24px 0;font-size:15px;animation:pop .4s var(--ease)}
+@media(max-width:800px){.faq-g{grid-template-columns:1fr;gap:30px}}
+
+/* BLOG */
+.blog-l{margin-top:44px;border-top:1px solid var(--line)}
+.post{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
+.post:hover{padding-left:14px}
+.post small{font-size:12px;font-weight:600;color:var(--g2);letter-spacing:.1em}.post h3{font-size:19px;font-weight:600;letter-spacing:-.01em;font-family:'Fraunces',Georgia,serif;font-weight:500}.post time{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.post .go{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.35s var(--ease)}
+.post:hover .go{background:var(--ink);color:#fff;border-color:var(--ink);transform:rotate(-45deg)}
+@media(max-width:600px){.post{grid-template-columns:1fr auto;gap:8px 16px}.post small{grid-column:1/-1}}
+
+/* CTA + FOOTER */
+.cta-b{text-align:center;padding:40px 0 110px}
+.cta-b h2{font-size:clamp(34px,5.4vw,64px);line-height:1.08;max-width:760px;margin:0 auto}.cta-b p{color:var(--mute);margin:18px 0 34px}
+footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:14px;color:var(--mute)}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1.4fr 1.3fr;gap:40px}
+footer h4{color:var(--ink);font-size:13px;font-weight:600;margin-bottom:16px;letter-spacing:.04em}footer ul{list-style:none;display:grid;gap:10px}footer a{transition:color .2s}footer a:hover{color:var(--g2)}
+footer .logo{color:var(--ink);margin-bottom:14px}
+.nl{display:flex;margin-top:14px;border-bottom:1px solid var(--ink);padding-bottom:4px}.nl input{flex:1;background:none;border:0;outline:none;padding:6px 0;min-width:0}.nl button{font-weight:600;color:var(--ink);padding:0 4px;transition:transform .25s var(--ease)}.nl button:hover{transform:translateX(4px)}
+.copy{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr}}@media(max-width:520px){.ft{grid-template-columns:1fr}}
+
+/* DRAWER / MODAL / TOAST / FAB */
+.ov{position:fixed;inset:0;background:rgba(14,20,16,.4);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:80}.ov.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg);z-index:90;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}.dh h3{font-size:18px;font-weight:600}
+.x{width:38px;height:38px;border-radius:50%;font-size:18px;transition:background .2s,transform .3s var(--ease)}.x:hover{background:var(--soft);transform:rotate(90deg)}
+.db{flex:1;overflow:auto;padding:8px 26px 20px}
+.ship{font-size:13px;color:var(--mute);padding:12px 0 6px}
+.ci{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);animation:inn .4s var(--ease)}@keyframes inn{from{opacity:0;transform:translateX(20px)}}
+.ci .im{width:64px;height:64px;border-radius:14px;background:var(--soft);flex-shrink:0;overflow:hidden;display:grid;place-items:center;font-size:28px;position:relative}.ci .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ci .nm{font-weight:600;font-size:14.5px;line-height:1.3}.ci .pr{font-size:13px;color:var(--mute)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px;background:var(--paper)}.qty button{width:30px;height:30px;font-size:16px;border-radius:50%;transition:background .2s}.qty button:hover{background:var(--soft)}.qty span{min-width:24px;text-align:center;font-weight:600;font-size:14px}
+.rm{font-size:12px;color:var(--mute);margin-left:12px;text-decoration:underline;text-underline-offset:3px}.rm:hover{color:var(--red)}
+.ci .lt{margin-left:auto;font-weight:700;white-space:nowrap;font-size:14.5px}
+.dempty{text-align:center;padding:80px 10px;color:var(--mute)}.dempty div{font-size:48px;margin-bottom:12px}.dempty b{color:var(--ink)}
+.form{display:grid;gap:12px;margin-top:22px}.form label{font-size:12.5px;font-weight:600;color:var(--mute)}.form input,.form textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);outline:none;margin-top:5px;font-size:14.5px;color:var(--ink);transition:border-color .2s}.form input:focus,.form textarea:focus{border-color:var(--g2)}
+.df{padding:20px 26px 24px;border-top:1px solid var(--line);background:var(--paper)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.tot b{font-size:24px;letter-spacing:-.02em}.df small{color:var(--mute);display:block;margin-bottom:16px;font-size:12.5px}
+.wa{width:100%;background:#25d366;color:#fff}.wa:hover{background:#1fb858}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;width:min(840px,94vw);max-height:90vh;overflow:auto;background:var(--bg);border-radius:28px;z-index:90;transition:.4s var(--ease);display:grid;grid-template-columns:1fr 1fr}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.mimg{background:var(--soft);position:relative;min-height:380px;display:grid;place-items:center;font-size:90px}.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mb{padding:38px 34px;display:flex;flex-direction:column;gap:14px;justify-content:center}.mb h3{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:32px;line-height:1.12;letter-spacing:-.015em}.mb .price{font-size:24px}
+.mb ul{list-style:none;font-size:14px;color:var(--mute);display:grid;gap:6px}
+.mrow{display:flex;gap:10px;align-items:center;margin-top:6px}.mrow .qty{margin:0}.mrow .qty button{width:40px;height:46px}.mrow .btn{flex:1}
+.modal .x{position:absolute;top:14px;right:14px;background:var(--paper);z-index:2}
+@media(max-width:700px){.modal{grid-template-columns:1fr}.mimg{min-height:240px}.mb{padding:26px 22px}}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,24px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-weight:500;font-size:14px;opacity:0;pointer-events:none;transition:.4s var(--ease);z-index:100;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fab{position:fixed;right:20px;bottom:22px;z-index:60;display:grid;gap:10px}
+.fab a,.fab button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--ease),opacity .3s}
+.fab a{background:#25d366;color:#fff;box-shadow:0 10px 24px -10px rgba(37,211,102,.7)}.fab a:hover,.fab button:hover{transform:scale(1.08)}
+.fab button{background:var(--paper);border:1px solid var(--line);opacity:0;pointer-events:none}.fab button.show{opacity:1;pointer-events:auto}
+.bnav{display:none}
+@media(max-width:760px){
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:70;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:600;color:var(--mute);gap:2px;position:relative}.bnav span.e{font-size:19px}
+  .bnav .badge{top:-3px;right:calc(50% - 22px)}
+  .fab{bottom:84px}footer{padding-bottom:110px}.toast{bottom:92px}.bundle{padding:38px 26px}
+}
 </style>
 </head>
 <body>
-
-<!-- PROMO BAR -->
-<style>
-.promo{background:var(--g9);color:#e9efe9;font-size:13px;text-align:center;padding:8px 40px;position:relative;overflow:hidden;height:36px}
-.promo span{position:absolute;left:0;right:0;transition:transform .5s,opacity .5s}.promo b{color:var(--amber)}
-</style>
-<div class="promo" aria-live="polite">
-  <span>🌿 Panen <b>setiap hari</b> — jamur sampai dalam kondisi segar</span>
-  <span>💬 Pesan lewat keranjang, checkout otomatis ke <b>WhatsApp</b></span>
-  <span>🤝 Harga khusus untuk <b>reseller & UMKM</b> — tanya kami</span>
-</div>
+<div id="prog"></div>
 
 <!-- HEADER -->
-<style>
-header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
-header.scrolled{border-color:var(--line);box-shadow:0 6px 20px -16px rgba(0,0,0,.4)}
-.hd{display:flex;align-items:center;gap:20px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--g9);font-size:18px;flex-shrink:0}
-.logo img{height:42px;width:auto;border-radius:10px}
-.search{flex:1;max-width:520px;position:relative}
-.search input{width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:#fff;padding:0 48px 0 20px;outline:none;transition:border-color .2s}
-.search input:focus{border-color:var(--g6)}
-.search .ic{position:absolute;right:6px;top:5px;height:36px;width:36px;border-radius:50%;background:var(--g8);color:#fff;display:grid;place-items:center}
-.sugg{position:absolute;top:52px;left:0;right:0;background:#fff;border-radius:14px;box-shadow:var(--sh);overflow:hidden;display:none}
-.sugg.open{display:block}.sugg button{display:flex;gap:12px;align-items:center;width:100%;padding:10px 14px;text-align:left}.sugg button:hover,.sugg button.act{background:var(--g1)}
-.sugg img{width:40px;height:40px;object-fit:cover;border-radius:8px;background:var(--g1)}.sugg small{color:var(--mute)}
-.hact{display:flex;gap:6px;margin-left:auto}
-.ibtn{position:relative;height:44px;width:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s}.ibtn:hover{background:var(--g1)}
-.badge{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
-.badge.show{transform:scale(1)}.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.25)}}
-nav.main{border-top:1px solid var(--line)}
-nav.main ul{display:flex;gap:28px;list-style:none;height:46px;align-items:center;font-size:14px;font-weight:600;color:var(--mute);overflow-x:auto;scrollbar-width:none}
-nav.main a{position:relative;white-space:nowrap;padding:12px 0}nav.main a:hover,nav.main a.on{color:var(--g8)}
-nav.main a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;background:var(--amber);border-radius:2px}
-.open-now{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:#9aa;}.dot.on{background:#2fb35a;box-shadow:0 0 0 4px rgba(47,179,90,.18)}
-@media(max-width:760px){.logo span{display:none}.hd{gap:10px}.wish-h{display:none}.open-now{display:none}nav.main ul{gap:20px}}
-</style>
 <header id="hdr">
   <div class="wrap hd">
     <a href="#home" class="logo"><img src="asset/logo.png" alt="Jamur Lembur" onerror="this.style.display='none'"><span>Jamur Lembur</span></a>
-    <div class="search" role="search">
-      <input id="q" type="search" placeholder="Cari jamur segar, crispy balado…" autocomplete="off" aria-label="Cari produk">
-      <span class="ic" aria-hidden="true"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-      <div class="sugg" id="sugg"></div>
-    </div>
+    <nav class="main" aria-label="Navigasi utama"><ul>
+      <li><a href="#produk">Produk</a></li><li><a href="#paket">Paket</a></li><li><a href="#budidaya">Budidaya</a></li><li><a href="#tentang">Tentang</a></li><li><a href="#testimoni">Testimoni</a></li><li><a href="#faq">FAQ</a></li><li><a href="#blog">Blog</a></li>
+    </ul></nav>
     <div class="hact">
-      <button class="ibtn wish-h" id="wishBtn" aria-label="Favorit"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3.2 4.5 6.9 4.5c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg><span class="badge" id="wishBadge">0</span></button>
-      <button class="ibtn" id="cartBtn" aria-label="Keranjang"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span class="badge" id="cartBadge">0</span></button>
+      <div class="search" role="search">
+        <span class="ic" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        <input id="q" type="search" placeholder="Cari produk" autocomplete="off" aria-label="Cari produk">
+        <div class="sugg" id="sugg"></div>
+      </div>
+      <button class="ibtn wish-h" id="wishBtn" aria-label="Favorit"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3.2 4.5 6.9 4.5c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg><span class="badge" id="wishBadge">0</span></button>
+      <button class="ibtn" id="cartBtn" aria-label="Keranjang"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge" id="cartBadge">0</span></button>
     </div>
   </div>
-  <nav class="main"><div class="wrap"><ul>
-    <li><a href="#home" class="on">Beranda</a></li><li><a href="#produk">Produk</a></li><li><a href="#paket">Paket Hemat</a></li><li><a href="#budidaya">Budidaya</a></li><li><a href="#tentang">Tentang Kami</a></li><li><a href="#testimoni">Testimoni</a></li><li><a href="#faq">FAQ</a></li><li><a href="#blog">Blog</a></li>
-    <li class="open-now"><i class="dot" id="openDot"></i><span id="openTxt">Memeriksa jam buka…</span></li>
-  </ul></div></nav>
 </header>
 
 <!-- HERO -->
-<style>
-.hero{padding:36px 0 30px}
-.hero-g{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:stretch}
-.hero-card{background:linear-gradient(135deg,var(--g9),var(--g8) 60%,#3b5b2e);color:#fff;border-radius:28px;padding:52px 48px;position:relative;overflow:hidden}
-.hero-card::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(232,161,58,.35),transparent 65%);right:-140px;bottom:-160px}
-.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.05em}
-.hero h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(36px,5vw,60px);line-height:1.05;margin:20px 0 16px}.hero h1 em{font-style:normal;color:var(--amber)}
-.hero p{color:#cfdcd2;max-width:460px;font-size:17px}
-.hero .cta{display:flex;gap:12px;margin:28px 0 34px;flex-wrap:wrap;position:relative;z-index:1}.hero .btn-o{color:#fff}
-.hstats{display:flex;gap:34px;position:relative;z-index:1}.hstats b{display:block;font-size:24px;font-weight:800}.hstats span{font-size:13px;color:#a9bfae}
-.hero-img{border-radius:28px;overflow:hidden;position:relative;min-height:420px;background:linear-gradient(135deg,#d8c9a8,#8f7a56)}
-.hero-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 6s ease}.hero-img:hover img{transform:scale(1.06)}
-.float{position:absolute;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center;font-size:13px;animation:fl 4s ease-in-out infinite}
-.float b{display:block;font-size:14px}.float .em{font-size:26px}.f1{left:18px;bottom:22px}.f2{right:18px;top:22px;animation-delay:-2s}
-@keyframes fl{50%{transform:translateY(-8px)}}
-.cd{display:flex;gap:6px;margin-top:4px}.cd i{font-style:normal;background:var(--g9);color:#fff;border-radius:6px;padding:2px 7px;font-weight:800;font-variant-numeric:tabular-nums}
-@media(max-width:900px){.hero-g{grid-template-columns:1fr}.hero-card{padding:38px 26px}.hero-img{min-height:320px}.hstats{gap:22px}}
-</style>
-<section class="hero" id="home">
+<section class="hero" id="home" style="padding-bottom:70px">
   <div class="wrap hero-g">
-    <div class="hero-card">
-      <span class="chip">🌿 FRESH FROM OUR FARM · SUMEDANG</span>
-      <h1>Jamur Tiram Segar, <em>Dipanen Hari Ini.</em></h1>
-      <p>Langsung dari kumbung kami untuk dapur rumah, restoran, UMKM, dan reseller — plus camilan crispy 5 rasa yang bikin nagih.</p>
-      <div class="cta"><a href="#produk" class="btn btn-p">🛒 Belanja Sekarang</a><a href="#paket" class="btn btn-o">Lihat Paket Hemat</a></div>
-      <div class="hstats"><div><b>Harian</b><span>Panen segar</span></div><div><b>6+</b><span>Varian produk</span></div><div><b>100%</b><span>Tanpa pengawet</span></div></div>
+    <div>
+      <span class="status"><i class="dot" id="openDot"></i><span id="openTxt">Memeriksa jam buka…</span></span>
+      <h1 aria-label="Jamur tiram segar, dipanen hari ini.">
+        <span class="w" style="--i:0"><span>Jamur</span></span> <span class="w" style="--i:1"><span>tiram</span></span> <span class="w" style="--i:2"><span>segar,</span></span><br>
+        <em><span class="w" style="--i:3"><span>dipanen</span></span> <span class="w" style="--i:4"><span>hari</span></span> <span class="w" style="--i:5"><span>ini.</span></span></em>
+      </h1>
+      <p class="sub">Langsung dari kumbung kami di Sumedang untuk dapur rumah, restoran, UMKM, dan reseller — plus camilan crispy lima rasa.</p>
+      <div class="cta">
+        <a href="#produk" class="btn btn-p" data-mag>Belanja sekarang <span class="ar">→</span></a>
+        <a href="#paket" class="btn btn-o" data-mag>Paket hemat</a>
+      </div>
+      <div class="hstats"><div><b>Harian</b><span>Panen segar</span></div><div><b>6+</b><span>Varian</span></div><div><b>100%</b><span>Tanpa pengawet</span></div></div>
     </div>
     <div class="hero-img">
-      <img src="asset/homepage.png" alt="Jamur tiram segar Jamur Lembur" onerror="this.remove()">
-      <div class="float f2"><span class="em">🍄</span><div><b>Panen hari ini</b>Siap kirim dari kumbung</div></div>
-      <div class="float f1"><span class="em">⏰</span><div><b id="cdLabel">Order ditutup dalam</b><div class="cd" id="cd"><i>--</i>:<i>--</i>:<i>--</i></div></div></div>
+      <img src="asset/homepage.png" alt="Jamur tiram segar Jamur Lembur" id="heroImg" onerror="this.remove()">
+      <div class="glass"><div><b id="cdLabel">Order ditutup dalam</b><small>Panen hari ini, siap kirim</small></div><div class="cd" id="cd"><i>--</i><u>:</u><i>--</i><u>:</u><i>--</i></div></div>
     </div>
   </div>
 </section>
 
-<!-- TRUST STRIP -->
-<style>
-.trust{padding:0 0 20px}.trust-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.tr{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:center;transition:transform .2s,box-shadow .2s}.tr:hover{transform:translateY(-3px);box-shadow:var(--sh)}
-.tr .ic{width:48px;height:48px;border-radius:14px;background:var(--g1);display:grid;place-items:center;font-size:24px;flex-shrink:0}.tr b{display:block;font-size:15px}.tr span{font-size:13px;color:var(--mute)}
-@media(max-width:900px){.trust-g{grid-template-columns:1fr 1fr}}@media(max-width:480px){.tr{padding:14px;gap:10px}.tr .ic{width:40px;height:40px;font-size:20px}}
-</style>
-<div class="trust"><div class="wrap trust-g">
-  <div class="tr reveal"><div class="ic">🍄</div><div><b>Fresh Harvest</b><span>Dipanen tiap hari</span></div></div>
-  <div class="tr reveal"><div class="ic">🚚</div><div><b>Fast Delivery</b><span>Pengiriman gesit</span></div></div>
-  <div class="tr reveal"><div class="ic">🌱</div><div><b>Tanpa Kimia</b><span>Budidaya alami</span></div></div>
-  <div class="tr reveal"><div class="ic">🏆</div><div><b>Premium Grade</b><span>Lolos sortasi</span></div></div>
+<div class="mq" aria-hidden="true"><div>
+  <span>Panen setiap hari</span><span>Tanpa pengawet</span><span>Checkout via WhatsApp</span><span>Harga khusus reseller &amp; UMKM</span><span>Dikemas food grade</span><span>Langsung dari kumbung</span>
+  <span>Panen setiap hari</span><span>Tanpa pengawet</span><span>Checkout via WhatsApp</span><span>Harga khusus reseller &amp; UMKM</span><span>Dikemas food grade</span><span>Langsung dari kumbung</span>
 </div></div>
 
 <!-- PRODUCTS -->
-<style>
-.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);padding:5px;border-radius:999px}
-.tabs button{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mute);transition:background .2s,color .2s}.tabs button.on{background:var(--g8);color:#fff}
-.sel{height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 16px;font-weight:600;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
-.card{background:#fff;border-radius:20px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;position:relative}
-.card:hover{transform:translateY(-5px);box-shadow:var(--sh)}
-.pimg{aspect-ratio:1;background:linear-gradient(135deg,var(--g1),#f3e9d4);position:relative;overflow:hidden;display:grid;place-items:center;font-size:64px}
-.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .pimg img{transform:scale(1.07)}
-.tag{position:absolute;top:12px;left:12px;background:var(--amber);color:var(--g9);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.04em;z-index:1}
-.tag.hot{background:var(--red);color:#fff}.tag.fresh{background:#2fb35a;color:#fff}
-.heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:1;transition:transform .2s}.heart:hover{transform:scale(1.1)}
-.heart svg{transition:fill .2s}.heart.on svg{fill:var(--red);stroke:var(--red)}
-.qv{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(20,41,29,.9);color:#fff;border-radius:12px;padding:10px;font-size:13px;font-weight:700;opacity:0;transform:translateY(10px);transition:.25s;z-index:1}
-.card:hover .qv,.qv:focus{opacity:1;transform:none}
-.pb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.cat{font-size:12px;color:var(--g6);font-weight:700}.pb h3{font-size:16px;line-height:1.3}
-.pb p{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.spice{font-size:12px;color:var(--mute)}.spice i{font-style:normal;letter-spacing:-2px}
-.price{font-size:20px;font-weight:800;color:var(--g9);margin-top:auto}.price small{font-size:13px;color:var(--mute);font-weight:500}
-.add{margin-top:10px;width:100%;padding:11px;border-radius:12px;background:var(--g8);color:#fff;font-weight:700;font-size:14px;display:flex;gap:8px;justify-content:center;transition:background .2s}.add:hover{background:var(--g6)}
-.add.ok{background:#2fb35a}
-.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--mute)}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:12px}.pb{padding:12px}.pb p{display:none}.price{font-size:17px}.qv{display:none}.tabs button{padding:7px 12px;font-size:13px}}
-</style>
 <section id="produk">
   <div class="wrap">
     <div class="ph reveal">
-      <div><span class="eyebrow">Katalog</span><h2 class="h2">Produk Unggulan Kami</h2><p style="color:var(--mute);margin-top:6px">Dari jamur tiram mentah untuk dapurmu, sampai camilan crispy lima rasa.</p></div>
+      <div><span class="eyebrow">Katalog</span><h2 class="h2">Produk kami</h2><p class="lead">Dari jamur tiram mentah untuk dapurmu, sampai camilan crispy lima rasa.</p></div>
       <div class="tools">
-        <div class="tabs" role="tablist" id="tabs"><button class="on" data-f="all">Semua</button><button data-f="segar">Jamur Segar</button><button data-f="crispy">Crispy</button></div>
+        <div class="tabs" role="tablist" id="tabs"><button class="on" data-f="all">Semua</button><button data-f="segar">Segar</button><button data-f="crispy">Crispy</button></div>
         <select class="sel" id="sort" aria-label="Urutkan"><option value="pop">Terpopuler</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="az">Nama A–Z</option></select>
       </div>
     </div>
@@ -173,98 +310,62 @@ nav.main a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height
 </section>
 
 <!-- BUNDLE -->
-<style>
-#paket{padding-top:10px}
-.bundle{background:linear-gradient(120deg,var(--amber2),#fde7c3);border-radius:28px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
-.bundle h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(26px,3.6vw,38px);color:var(--g9);line-height:1.15;margin:6px 0 12px}
-.flav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}.flav span{background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
-.bprice{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}.bprice b{font-size:32px;color:var(--g9)}
-.bvis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.bvis div{aspect-ratio:3/4;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 20px -10px rgba(0,0,0,.25);transition:transform .3s}
-.bvis div:nth-child(odd){transform:translateY(14px)}.bundle:hover .bvis div{transform:translateY(0) rotate(-3deg)}
-.bvis small{display:block;font-size:10px;font-weight:700;text-align:center;color:var(--mute);margin-top:4px}
-@media(max-width:800px){.bundle{grid-template-columns:1fr;padding:30px 22px}}
-</style>
 <section id="paket"><div class="wrap">
   <div class="bundle reveal">
     <div>
-      <span class="eyebrow">Paket Hemat Waktu</span>
-      <h2>Paket Cicip 5 Rasa — Sekali Klik, Semua Varian Crispy</h2>
-      <p style="color:var(--mute)">Bingung pilih rasa? Ambil satu pack untuk tiap varian. Cocok untuk oleh-oleh, stok camilan kantor, atau tester sebelum jadi reseller.</p>
-      <div class="flav"><span>🧂 Original</span><span>🌶️ Balado Pedas Manis</span><span>🔥 Balado Extra Pedas</span><span>🥩 Sapi Panggang</span><span>🍖 Barbeque</span></div>
-      <div class="bprice"><b>Rp35.000</b><span style="color:var(--mute)">/ 5 pack</span></div>
-      <button class="btn btn-g" id="addBundle">🛒 Tambah Paket ke Keranjang</button>
+      <span class="eyebrow">Paket hemat</span>
+      <h2>Cicip semua lima rasa, sekali klik.</h2>
+      <p>Bingung pilih rasa? Ambil satu pack untuk tiap varian. Cocok untuk oleh-oleh, stok camilan kantor, atau tester sebelum jadi reseller.</p>
+      <div class="bprice"><b>Rp35.000</b><span>/ 5 pack</span></div>
+      <button class="btn btn-p" id="addBundle" data-mag>Tambah ke keranjang <span class="ar">→</span></button>
     </div>
-    <div class="bvis" aria-hidden="true"><div>🧂</div><div>🌶️</div><div>🔥</div><div>🥩</div><div>🍖</div></div>
+    <div class="flav" aria-label="Isi paket">
+      <button type="button" data-open="ori">Original <small>Gurih</small></button>
+      <button type="button" data-open="balado">Balado Pedas Manis <small>Pedas ringan</small></button>
+      <button type="button" data-open="xpedas">Balado Extra Pedas <small>Pedas</small></button>
+      <button type="button" data-open="sapi">Sapi Panggang <small>Smoky</small></button>
+      <button type="button" data-open="bbq">Barbeque <small>Manis smoky</small></button>
+    </div>
   </div>
 </div></section>
 
-<!-- WHY / COMMITMENT -->
-<style>
-.why-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-.why{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;transition:.25s;position:relative;overflow:hidden}
-.why::before{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .35s}.why:hover::before{transform:scaleX(1)}
-.why:hover{transform:translateY(-4px);box-shadow:var(--sh)}
-.why .ic{font-size:30px;margin-bottom:14px}.why small{font-size:11px;font-weight:800;color:var(--g6);letter-spacing:.1em}.why h3{font-size:18px;margin:4px 0 6px}.why p{font-size:14px;color:var(--mute)}
-@media(max-width:900px){.why-g{grid-template-columns:1fr 1fr}}@media(max-width:560px){.why-g{grid-template-columns:1fr}}
-</style>
-<section style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
-  <div class="reveal" style="text-align:center"><span class="eyebrow">Mengapa Memilih Kami</span><h2 class="h2">Komitmen Kami untuk Kualitas</h2></div>
+<!-- WHY -->
+<section style="padding-top:20px"><div class="wrap">
+  <div class="reveal"><span class="eyebrow">Mengapa kami</span><h2 class="h2">Komitmen untuk kualitas</h2></div>
   <div class="why-g">
-    <div class="why reveal"><div class="ic">🔍</div><small>KONTROL KUALITAS</small><h3>Setiap Batch Diperiksa</h3><p>Tekstur, warna, dan kesegaran dicek sebelum dikemas.</p></div>
-    <div class="why reveal"><div class="ic">🗓️</div><small>PANEN HARIAN</small><h3>Selalu Segar</h3><p>Panen setiap hari agar stok sampai dalam kondisi terbaik.</p></div>
-    <div class="why reveal"><div class="ic">📦</div><small>PENGEMASAN HIGIENIS</small><h3>Food Grade</h3><p>Kemasan menjaga kesegaran dan kerenyahan produk.</p></div>
-    <div class="why reveal"><div class="ic">🚀</div><small>DISTRIBUSI CEPAT</small><h3>Diproses Gesit</h3><p>Order via WhatsApp diproses tanpa menunggu lama.</p></div>
-    <div class="why reveal"><div class="ic">💰</div><small>HARGA KOMPETITIF</small><h3>Premium, Harga Oke</h3><p>Harga bersahabat untuk rumah tangga maupun reseller.</p></div>
-    <div class="why reveal"><div class="ic">🤝</div><small>PELAYANAN RAMAH</small><h3>Chat Langsung Dibalas</h3><p>Tim kami siap membantu via WhatsApp.</p></div>
+    <div class="why reveal"><small>01</small><h3>Setiap batch diperiksa</h3><p>Tekstur, warna, dan kesegaran dicek sebelum dikemas.</p></div>
+    <div class="why reveal"><small>02</small><h3>Panen harian</h3><p>Dipanen setiap hari agar stok sampai dalam kondisi terbaik.</p></div>
+    <div class="why reveal"><small>03</small><h3>Kemasan food grade</h3><p>Menjaga kesegaran dan kerenyahan produk.</p></div>
+    <div class="why reveal"><small>04</small><h3>Diproses gesit</h3><p>Order via WhatsApp diproses tanpa menunggu lama.</p></div>
+    <div class="why reveal"><small>05</small><h3>Harga bersahabat</h3><p>Premium untuk rumah tangga maupun reseller.</p></div>
+    <div class="why reveal"><small>06</small><h3>Chat langsung dibalas</h3><p>Tim kami siap membantu via WhatsApp.</p></div>
   </div>
 </div></section>
 
 <!-- PROCESS -->
-<style>
-.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:40px;position:relative}
-.steps::before{content:"";position:absolute;top:34px;left:7%;right:7%;height:3px;background:var(--line);border-radius:3px}
-.steps .bar{position:absolute;top:34px;left:7%;height:3px;width:0;background:var(--amber);border-radius:3px;transition:width 2.2s ease}
-.steps.in .bar{width:86%}
-.st{text-align:center;position:relative;z-index:1}
-.st .c{width:70px;height:70px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-size:28px;margin:0 auto 12px;transition:border-color .4s,transform .3s}
-.steps.in .st .c{border-color:var(--amber)}.st:hover .c{transform:scale(1.1) rotate(-6deg)}
-.st b{display:block;font-size:15px}.st span{font-size:12.5px;color:var(--mute)}
-@media(max-width:900px){.steps{grid-template-columns:1fr;gap:0;max-width:420px;margin-inline:auto}.steps::before,.steps .bar{display:none}.st{display:flex;gap:16px;align-items:center;text-align:left;padding:8px 0}.st .c{margin:0;width:56px;height:56px;font-size:22px;flex-shrink:0}}
-</style>
 <section id="budidaya"><div class="wrap">
-  <div class="reveal" style="text-align:center"><span class="eyebrow">Proses Budidaya</span><h2 class="h2">Dari Bibit Hingga ke Tanganmu</h2></div>
+  <div class="reveal"><span class="eyebrow">Proses budidaya</span><h2 class="h2">Dari bibit hingga ke tanganmu</h2></div>
   <div class="steps reveal" id="steps"><i class="bar"></i>
-    <div class="st"><div class="c">🌾</div><div><b>Bibit</b><span>Bibit unggul</span></div></div>
-    <div class="st"><div class="c">🧫</div><div><b>Inkubasi</b><span>Baglog disemai</span></div></div>
-    <div class="st"><div class="c">💧</div><div><b>Perawatan</b><span>Suhu & kelembapan</span></div></div>
-    <div class="st"><div class="c">🍄</div><div><b>Panen</b><span>Dipetik matang</span></div></div>
-    <div class="st"><div class="c">🧺</div><div><b>Sortasi</b><span>Kualitas terbaik</span></div></div>
-    <div class="st"><div class="c">📦</div><div><b>Pengemasan</b><span>Food grade</span></div></div>
-    <div class="st"><div class="c">🚚</div><div><b>Pengiriman</b><span>Sampai ke kamu</span></div></div>
+    <div class="st"><div class="c">1</div><div><b>Bibit</b><span>Bibit unggul</span></div></div>
+    <div class="st"><div class="c">2</div><div><b>Inkubasi</b><span>Baglog disemai</span></div></div>
+    <div class="st"><div class="c">3</div><div><b>Perawatan</b><span>Suhu &amp; kelembapan</span></div></div>
+    <div class="st"><div class="c">4</div><div><b>Panen</b><span>Dipetik matang</span></div></div>
+    <div class="st"><div class="c">5</div><div><b>Sortasi</b><span>Kualitas terbaik</span></div></div>
+    <div class="st"><div class="c">6</div><div><b>Kemas</b><span>Food grade</span></div></div>
+    <div class="st"><div class="c">7</div><div><b>Kirim</b><span>Sampai ke kamu</span></div></div>
   </div>
 </div></section>
 
 <!-- ABOUT -->
-<style>
-#tentang{background:var(--g9);color:#fff}
-.ab{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center}
-.ab-img{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,#3b5b2e,#1f3d2b);display:grid;place-items:center;font-size:80px;position:relative}
-.ab-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#tentang .h2{color:#fff}#tentang p{color:#bccbbf;margin-top:16px}#tentang .eyebrow{color:var(--amber)}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
-.num{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px}
-.num b{font-size:34px;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums}.num span{display:block;font-size:13px;color:#a9bfae}
-@media(max-width:860px){.ab{grid-template-columns:1fr}.ab-img{aspect-ratio:16/10}}
-</style>
 <section id="tentang"><div class="wrap ab">
   <div class="ab-img reveal">🍄<img src="asset/lumbung.png" alt="Kumbung Jamur Lembur" onerror="this.remove()"></div>
   <div class="reveal">
-    <span class="eyebrow">Tentang Kami</span>
-    <h2 class="h2">Usaha Rumahan, Standar Profesional</h2>
+    <span class="eyebrow">Tentang kami</span>
+    <h2 class="h2">Usaha rumahan, standar profesional.</h2>
     <p>Jamur Lembur adalah usaha budidaya jamur tiram rumahan yang tumbuh dari kecintaan pada pertanian sehat. Kami mengelola kumbung sendiri, memanen setiap hari, dan mengolah sebagian hasil panen menjadi camilan crispy renyah — semua dikerjakan dengan standar kebersihan dan kualitas yang konsisten.</p>
     <div class="nums">
       <div class="num"><b data-count="3" data-suf="+">0</b><span>Tahun pengalaman</span></div>
-      <div class="num"><b data-count="50" data-suf="+">0</b><span>Mitra & reseller</span></div>
+      <div class="num"><b data-count="50" data-suf="+">0</b><span>Mitra &amp; reseller</span></div>
       <div class="num"><b data-count="2" data-suf=" Ton">0</b><span>Produksi bulanan</span></div>
       <div class="num"><b data-count="95" data-suf="%">0</b><span>Pelanggan puas</span></div>
     </div>
@@ -272,37 +373,20 @@ nav.main a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height
 </div></section>
 
 <!-- TESTIMONIALS -->
-<style>
-.tw{position:relative;margin-top:34px}
-.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}.track::-webkit-scrollbar{display:none}
-.tc{flex:0 0 calc((100% - 36px)/3);min-width:0;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px}
-.stars{color:var(--amber);letter-spacing:2px}.tc q{font-size:15.5px;quotes:none;flex:1}
-.who{display:flex;gap:12px;align-items:center}.av{width:44px;height:44px;border-radius:50%;background:var(--g8);color:#fff;display:grid;place-items:center;font-weight:800}.who small{display:block;color:var(--mute);font-size:13px}
-.tnav{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}.tnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;transition:.2s}.tnav button:hover{background:var(--g8);color:#fff;border-color:var(--g8)}
-@media(max-width:900px){.tc{flex-basis:80%}}
-</style>
 <section id="testimoni"><div class="wrap">
-  <div class="ph reveal" style="margin:0"><div><span class="eyebrow">Testimoni</span><h2 class="h2">Kata Mereka Tentang Jamur Lembur</h2></div>
+  <div class="ph reveal" style="margin:0"><div><span class="eyebrow">Testimoni</span><h2 class="h2">Kata mereka</h2></div>
   <div class="tnav"><button id="tPrev" aria-label="Sebelumnya">←</button><button id="tNext" aria-label="Berikutnya">→</button></div></div>
-  <div class="tw reveal"><div class="track" id="track" tabindex="0">
-    <div class="tc"><div class="stars">★★★★★</div><q>Jamurnya selalu segar, kualitas premium. Langganan tiap minggu buat warung saya.</q><div class="who"><div class="av">R</div><div><b>Rina</b><small>Pemilik Warung Makan</small></div></div></div>
-    <div class="tc"><div class="stars">★★★★★</div><q>Crispy Balado Extra Pedasnya juara, renyah dan pedasnya nagih banget.</q><div class="who"><div class="av">D</div><div><b>Dimas</b><small>Pelanggan Setia</small></div></div></div>
-    <div class="tc"><div class="stars">★★★★★</div><q>Respon chat WA cepat, pengiriman rapi. Cocok buat stok reseller saya.</q><div class="who"><div class="av">S</div><div><b>Siti</b><small>Reseller</small></div></div></div>
-  </div></div>
+  <div class="track reveal" id="track" tabindex="0">
+    <div class="tc"><q>Jamurnya selalu segar, kualitas premium. Langganan tiap minggu buat warung saya.</q><div class="who"><div class="av">R</div><div><b>Rina</b><small>Pemilik Warung Makan</small></div></div></div>
+    <div class="tc"><q>Crispy Balado Extra Pedasnya juara, renyah dan pedasnya nagih banget.</q><div class="who"><div class="av">D</div><div><b>Dimas</b><small>Pelanggan Setia</small></div></div></div>
+    <div class="tc"><q>Respon chat WA cepat, pengiriman rapi. Cocok buat stok reseller saya.</q><div class="who"><div class="av">S</div><div><b>Siti</b><small>Reseller</small></div></div></div>
+  </div>
 </div></section>
 
 <!-- FAQ -->
-<style>
-#faq{background:#fff;border-block:1px solid var(--line)}
-.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
-details{border-bottom:1px solid var(--line);padding:18px 0}details summary{list-style:none;cursor:pointer;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:20px}
-details summary::-webkit-details-marker{display:none}details summary::after{content:"+";font-size:22px;line-height:1;color:var(--g6);transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);margin-top:10px;font-size:15px}
-@media(max-width:800px){.faq-g{grid-template-columns:1fr;gap:20px}}
-</style>
 <section id="faq"><div class="wrap faq-g">
-  <div class="reveal"><span class="eyebrow">FAQ</span><h2 class="h2">Pertanyaan yang Sering Ditanyakan</h2><p style="color:var(--mute);margin-top:12px">Tidak menemukan jawabannya? Chat kami langsung, kami balas secepatnya.</p><a class="btn btn-g" style="margin-top:20px" href="https://wa.me/6282213838327" target="_blank" rel="noopener">💬 Tanya via WhatsApp</a></div>
-  <div class="reveal">
+  <div class="reveal"><span class="eyebrow">FAQ</span><h2 class="h2">Pertanyaan umum</h2><p class="lead">Tidak menemukan jawabannya? Chat kami langsung, kami balas secepatnya.</p><a class="btn btn-p" style="margin-top:26px" href="https://wa.me/6282213838327" target="_blank" rel="noopener" data-mag>Tanya via WhatsApp <span class="ar">→</span></a></div>
+  <div class="reveal" id="faqList">
     <details open><summary>Bagaimana cara memesan?</summary><p>Tambahkan produk ke keranjang, isi nama dan alamat, lalu tekan “Checkout via WhatsApp”. Pesan berisi rincian pesanan akan terbuka otomatis di WhatsApp — tinggal kirim, tim kami akan mengonfirmasi total dan ongkir.</p></details>
     <details><summary>Kapan jamur dipanen?</summary><p>Jamur tiram dipanen setiap hari dan dapat dipanen sesuai pesanan, sehingga sampai dalam kondisi segar.</p></details>
     <details><summary>Apakah ada harga khusus reseller atau UMKM?</summary><p>Ada. Kami melayani rumah tangga, restoran, UMKM, dan distributor dengan harga bersahabat. Hubungi kami via WhatsApp untuk info harga partai besar.</p></details>
@@ -312,95 +396,36 @@ details p{color:var(--mute);margin-top:10px;font-size:15px}
 </div></section>
 
 <!-- BLOG -->
-<style>
-.blog-g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
-.post{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}.post:hover{transform:translateY(-4px);box-shadow:var(--sh)}
-.post .th{aspect-ratio:16/10;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,var(--g1),var(--amber2))}
-.post .bd{padding:18px}.post small{font-size:11px;font-weight:800;color:var(--g6);letter-spacing:.1em}.post h3{font-size:16px;margin:6px 0 10px;line-height:1.35}.post time{font-size:13px;color:var(--mute)}
-.post .more{display:block;margin-top:10px;font-weight:700;color:var(--g8);font-size:14px}
-@media(max-width:900px){.blog-g{grid-template-columns:1fr 1fr}}@media(max-width:520px){.blog-g{grid-template-columns:1fr}}
-</style>
 <section id="blog"><div class="wrap">
-  <div class="reveal"><span class="eyebrow">Blog</span><h2 class="h2">Cerita & Tips Seputar Jamur</h2></div>
-  <div class="blog-g">
-    <a class="post reveal" href="#blog"><div class="th">🍄</div><div class="bd"><small>KESEHATAN</small><h3>Manfaat Jamur Tiram untuk Tubuh</h3><time>28 Juni 2026</time><span class="more">Baca selengkapnya →</span></div></a>
-    <a class="post reveal" href="#blog"><div class="th">❄️</div><div class="bd"><small>TIPS</small><h3>Cara Menyimpan Jamur Agar Tahan Lama</h3><time>20 Juni 2026</time><span class="more">Baca selengkapnya →</span></div></a>
-    <a class="post reveal" href="#blog"><div class="th">🍲</div><div class="bd"><small>RESEP</small><h3>3 Resep Simpel Olahan Jamur Tiram</h3><time>12 Juni 2026</time><span class="more">Baca selengkapnya →</span></div></a>
-    <a class="post reveal" href="#blog"><div class="th">🌾</div><div class="bd"><small>BUDIDAYA</small><h3>Mengenal Proses Budidaya Jamur Tiram</h3><time>3 Juni 2026</time><span class="more">Baca selengkapnya →</span></div></a>
+  <div class="reveal"><span class="eyebrow">Blog</span><h2 class="h2">Cerita &amp; tips seputar jamur</h2></div>
+  <div class="blog-l">
+    <a class="post reveal" href="#blog"><small>KESEHATAN</small><div><h3>Manfaat Jamur Tiram untuk Tubuh</h3><time>28 Juni 2026</time></div><span class="go">→</span></a>
+    <a class="post reveal" href="#blog"><small>TIPS</small><div><h3>Cara Menyimpan Jamur Agar Tahan Lama</h3><time>20 Juni 2026</time></div><span class="go">→</span></a>
+    <a class="post reveal" href="#blog"><small>RESEP</small><div><h3>3 Resep Simpel Olahan Jamur Tiram</h3><time>12 Juni 2026</time></div><span class="go">→</span></a>
+    <a class="post reveal" href="#blog"><small>BUDIDAYA</small><div><h3>Mengenal Proses Budidaya Jamur Tiram</h3><time>3 Juni 2026</time></div><span class="go">→</span></a>
   </div>
 </div></section>
 
 <!-- CTA + FOOTER -->
-<style>
-.cta-b{background:linear-gradient(120deg,var(--g8),var(--g6));color:#fff;border-radius:28px;padding:50px;text-align:center;margin-bottom:-70px;position:relative;z-index:2}
-.cta-b h2{font-family:'Fraunces',Georgia,serif;font-size:clamp(26px,3.6vw,38px)}.cta-b p{color:#d3e2d7;margin:10px 0 24px}.cta-b .btn-o{color:#fff}
-footer{background:var(--g9);color:#bccbbf;padding:120px 0 90px;font-size:14px}
-.ft{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1.3fr;gap:36px}
-footer h4{color:#fff;font-size:15px;margin-bottom:14px}footer ul{list-style:none;display:grid;gap:8px}footer a:hover{color:var(--amber)}
-.nl{display:flex;margin-top:12px;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}.nl input{flex:1;background:none;border:0;outline:none;padding:0 14px;color:#fff;min-width:0}.nl button{background:var(--amber);color:var(--g9);border-radius:999px;padding:9px 16px;font-weight:700}
-.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
-@media(max-width:900px){.ft{grid-template-columns:1fr 1fr}.cta-b{padding:36px 22px}}@media(max-width:520px){.ft{grid-template-columns:1fr}}
-</style>
 <div class="wrap"><div class="cta-b reveal">
-  <h2>Siap Dapat Jamur Tiram Segar Hari Ini?</h2>
+  <h2 class="serif">Siap dapat jamur segar hari ini?</h2>
   <p>Isi keranjang, checkout lewat WhatsApp, dan kami proses secepatnya.</p>
-  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="#produk" class="btn btn-p">🛒 Mulai Belanja</a><a href="https://wa.me/6282213838327" target="_blank" rel="noopener" class="btn btn-o">📞 Hubungi Kami</a></div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="#produk" class="btn btn-p" data-mag>Mulai belanja <span class="ar">→</span></a><a href="https://wa.me/6282213838327" target="_blank" rel="noopener" class="btn btn-o" data-mag>Hubungi kami</a></div>
 </div></div>
 <footer><div class="wrap">
   <div class="ft">
-    <div><div class="logo" style="color:#fff;margin-bottom:12px"><img src="asset/logo.png" alt="" onerror="this.style.display='none'"><span>Jamur Lembur</span></div><p>Jamur tiram segar dan camilan crispy, dipanen dan diolah langsung dari kumbung kami dengan standar kebersihan terjaga.</p></div>
-    <div><h4>Menu Cepat</h4><ul><li><a href="#home">Beranda</a></li><li><a href="#produk">Produk</a></li><li><a href="#paket">Paket Hemat</a></li><li><a href="#tentang">Tentang Kami</a></li><li><a href="#faq">FAQ</a></li><li><a href="#blog">Blog</a></li></ul></div>
-    <div><h4>Kontak</h4><ul><li>📍 Dusun Bodoloa, Bongkok, Kec. Paseh, Kab. Sumedang, Jawa Barat 45381</li><li>📞 <a href="https://wa.me/6282213838327" target="_blank" rel="noopener">0822-1383-8327</a></li><li>📷 <a href="https://instagram.com/jamurlembur" target="_blank" rel="noopener">@jamurlembur</a></li><li>🕒 Setiap hari, 08.00–18.00</li></ul></div>
-    <div><h4>Newsletter</h4><p>Dapat info promo & varian baru.</p><form class="nl" id="nl"><input type="email" required placeholder="Email kamu" aria-label="Email"><button>Kirim</button></form></div>
+    <div><div class="logo"><img src="asset/logo.png" alt="" onerror="this.style.display='none'"><span>Jamur Lembur</span></div><p>Jamur tiram segar dan camilan crispy, dipanen dan diolah langsung dari kumbung kami dengan standar kebersihan terjaga.</p></div>
+    <div><h4>MENU</h4><ul><li><a href="#produk">Produk</a></li><li><a href="#paket">Paket hemat</a></li><li><a href="#tentang">Tentang kami</a></li><li><a href="#faq">FAQ</a></li><li><a href="#blog">Blog</a></li></ul></div>
+    <div><h4>KONTAK</h4><ul><li>Dusun Bodoloa, Bongkok, Kec. Paseh, Kab. Sumedang, Jawa Barat 45381</li><li><a href="https://wa.me/6282213838327" target="_blank" rel="noopener">WhatsApp 0822-1383-8327</a></li><li><a href="https://instagram.com/jamurlembur" target="_blank" rel="noopener">Instagram @jamurlembur</a></li><li>Setiap hari, 08.00–18.00</li></ul></div>
+    <div><h4>NEWSLETTER</h4><p>Info promo &amp; varian baru.</p><form class="nl" id="nl"><input type="email" required placeholder="Email kamu" aria-label="Email"><button aria-label="Kirim">→</button></form></div>
   </div>
   <div class="copy"><span>© 2026 Jamur Lembur. Semua hak dilindungi.</span><span>Dibuat dengan 🌱 untuk pecinta jamur tiram.</span></div>
 </div></footer>
 
 <!-- CART DRAWER + MODAL + TOAST + FLOATING -->
-<style>
-.ov{position:fixed;inset:0;background:rgba(10,20,14,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}.ov.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--cream);z-index:90;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
-.drawer.open{transform:none}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}.dh h3{font-size:19px}
-.x{width:38px;height:38px;border-radius:50%;font-size:20px}.x:hover{background:var(--g1)}
-.db{flex:1;overflow:auto;padding:16px 22px}
-.ship{background:#fff;border-radius:14px;padding:12px 14px;font-size:13px;margin-bottom:14px;border:1px solid var(--line)}
-.ci{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);animation:inn .3s}@keyframes inn{from{opacity:0;transform:translateX(20px)}}
-.ci .im{width:68px;height:68px;border-radius:12px;background:var(--g1);flex-shrink:0;overflow:hidden;display:grid;place-items:center;font-size:30px;position:relative}.ci .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ci .nm{font-weight:700;font-size:14.5px;line-height:1.3}.ci .pr{font-size:13px;color:var(--mute)}
-.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;margin-top:6px;background:#fff}.qty button{width:30px;height:30px;font-weight:800;font-size:16px}.qty span{min-width:26px;text-align:center;font-weight:700;font-size:14px}
-.rm{font-size:12px;color:var(--red);font-weight:700;margin-left:10px}
-.ci .lt{margin-left:auto;font-weight:800;white-space:nowrap}
-.dempty{text-align:center;padding:60px 10px;color:var(--mute)}.dempty div{font-size:56px;margin-bottom:10px}
-.form{display:grid;gap:10px;margin-top:16px}.form label{font-size:13px;font-weight:700}.form input,.form textarea,.form select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;outline:none;margin-top:4px}.form input:focus,.form textarea:focus{border-color:var(--g6)}
-.df{padding:18px 22px;border-top:1px solid var(--line);background:#fff}
-.tot{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}.tot b{font-size:22px;color:var(--g9)}.df small{color:var(--mute);display:block;margin-bottom:12px}
-.wa{width:100%;background:#25d366;color:#fff}.wa:hover{box-shadow:0 8px 22px -6px rgba(37,211,102,.7)}.wa[disabled]{opacity:.5;pointer-events:none}
-.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;width:min(860px,94vw);max-height:90vh;overflow:auto;background:#fff;border-radius:24px;z-index:90;transition:.3s;display:grid;grid-template-columns:1fr 1fr}
-.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-.mimg{background:linear-gradient(135deg,var(--g1),#f3e9d4);position:relative;min-height:320px;display:grid;place-items:center;font-size:90px}.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mb{padding:30px;display:flex;flex-direction:column;gap:12px}.mb h3{font-family:'Fraunces',Georgia,serif;font-size:28px;color:var(--g9);line-height:1.15}.mb .price{font-size:26px}
-.mb ul{list-style:none;font-size:14px;color:var(--mute);display:grid;gap:4px}
-.mrow{display:flex;gap:10px;align-items:center;margin-top:8px}.mrow .qty{margin:0}.mrow .qty button{width:40px;height:44px}.mrow .btn{flex:1}
-.modal .x{position:absolute;top:12px;right:12px;background:#fff;z-index:2}
-@media(max-width:700px){.modal{grid-template-columns:1fr}.mimg{min-height:220px}}
-.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:var(--g9);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:100;box-shadow:var(--sh);white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.fab{position:fixed;right:20px;bottom:22px;z-index:60;display:grid;gap:10px}
-.fab a,.fab button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--sh);transition:transform .2s,opacity .3s}
-.fab a{background:#25d366;color:#fff}.fab a:hover,.fab button:hover{transform:scale(1.08)}
-.fab button{background:#fff;opacity:0;pointer-events:none}.fab button.show{opacity:1;pointer-events:auto}
-.bnav{display:none}
-@media(max-width:760px){
-  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:70;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
-  .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:700;color:var(--mute);gap:2px;position:relative}.bnav span.e{font-size:20px}
-  .bnav .badge{top:-2px;right:calc(50% - 22px)}
-  .fab{bottom:80px}footer{padding-bottom:110px}.toast{bottom:150px}
-}
-</style>
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" aria-label="Keranjang belanja" aria-hidden="true">
-  <div class="dh"><h3>🛒 Keranjang <span id="dCount" style="color:var(--mute);font-weight:600;font-size:15px"></span></h3><button class="x" data-close aria-label="Tutup">✕</button></div>
+  <div class="dh"><h3>Keranjang <span id="dCount" style="color:var(--mute);font-weight:500;font-size:14px"></span></h3><button class="x" data-close aria-label="Tutup">✕</button></div>
   <div class="db" id="db"></div>
   <div class="df" id="df">
     <div class="tot"><span>Subtotal</span><b id="sub">Rp0</b></div>
@@ -409,16 +434,16 @@ footer h4{color:#fff;font-size:15px;margin-bottom:14px}footer ul{list-style:none
   </div>
 </aside>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detail produk"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 <div class="fab">
-  <button id="toTop" aria-label="Kembali ke atas"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
-  <a href="https://wa.me/6282213838327" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg></a>
+  <button id="toTop" aria-label="Kembali ke atas"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+  <a href="https://wa.me/6282213838327" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg></a>
 </div>
 <nav class="bnav" aria-label="Navigasi bawah">
   <a href="#home"><span class="e">🏠</span>Beranda</a>
   <a href="#produk"><span class="e">🍄</span>Produk</a>
-  <button id="bWish"><span class="e">❤️</span>Favorit<span class="badge" id="wishBadge2">0</span></button>
-  <button id="bCart"><span class="e">🛒</span>Keranjang<span class="badge" id="cartBadge2">0</span></button>
+  <button id="bWish"><span class="e">🤍</span>Favorit<span class="badge" id="wishBadge2">0</span></button>
+  <button id="bCart"><span class="e">🛍️</span>Keranjang<span class="badge" id="cartBadge2">0</span></button>
 </nav>
 
 <script>
@@ -435,53 +460,64 @@ const P=[
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rp=n=>'Rp'+n.toLocaleString('id-ID');
 const byId=id=>P.find(p=>p.id===id);
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('jl_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('jl_'+k,JSON.stringify(v))}catch(e){}}};
 let cart=store.get('cart',{}),wish=store.get('wish',[]),filter='all',sort='pop';
 const imgTag=p=>p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.remove()">`:'';
 
 /* ---------- Products ---------- */
 function render(){
-  let list=P.filter(p=>!p.hidden&&(filter==='all'||p.cat===filter)&&(filter!=='wish'||wish.includes(p.id)));
-  if(filter==='wish')list=P.filter(p=>wish.includes(p.id));
+  let list=P.filter(p=>!p.hidden&&(filter==='all'||p.cat===filter));
+  if(filter==='wish')list=P.filter(p=>!p.hidden&&wish.includes(p.id));
   list.sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:sort==='az'?a.name.localeCompare(b.name):a.pop-b.pop);
-  $('#grid').innerHTML=list.length?list.map(p=>`
-   <article class="card" data-id="${p.id}">
+  $('#grid').innerHTML=list.length?list.map((p,i)=>`
+   <article class="card" data-id="${p.id}" style="--i:${i}">
     <div class="pimg">${p.em}${imgTag(p)}
      ${p.tag?`<span class="tag ${p.tc||''}">${p.tag}</span>`:''}
-     <button class="heart ${wish.includes(p.id)?'on':''}" data-wish="${p.id}" aria-label="Favorit ${p.name}"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3.2 4.5 6.9 4.5c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
-     <button class="qv" data-qv="${p.id}">👁 Lihat cepat</button>
+     <button class="heart ${wish.includes(p.id)?'on':''}" data-wish="${p.id}" aria-label="Favorit ${p.name}"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3.2 4.5 6.9 4.5c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
+     <button class="qv" data-qv="${p.id}">Lihat cepat</button>
     </div>
     <div class="pb"><span class="cat">${p.catL}</span><h3>${p.name}</h3><p>${p.desc}</p>
      <span class="spice">${p.cat==='crispy'?(p.spice?'Level pedas <i>'+'🌶️'.repeat(p.spice)+'</i>':'Tidak pedas'):'Segar · dipanen harian'}</span>
-     <div class="price">${rp(p.price)} <small>/ ${p.unit}</small></div>
-     <button class="add" data-add="${p.id}">+ Keranjang</button></div>
-   </article>`).join(''):`<div class="empty">${filter==='wish'?'Belum ada produk favorit. Ketuk ❤️ di produk untuk menyimpannya.':'Produk tidak ditemukan.'}</div>`;
+     <div class="buy"><div class="price">${rp(p.price)} <small>/ ${p.unit}</small></div>
+     <button class="add" data-add="${p.id}" aria-label="Tambah ${p.name} ke keranjang">+</button></div></div>
+   </article>`).join(''):`<div class="empty">${filter==='wish'?'Belum ada produk favorit. Ketuk ♡ di produk untuk menyimpannya.':'Produk tidak ditemukan.'}</div>`;
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));filter=b.dataset.f;render()});
 $('#sort').addEventListener('change',e=>{sort=e.target.value;render()});
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-add]');if(a){addCart(a.dataset.add,1);a.classList.add('ok');a.textContent='✓ Ditambahkan';setTimeout(()=>{a.classList.remove('ok');a.textContent='+ Keranjang'},1300)}
+  const a=e.target.closest('[data-add]');if(a){addCart(a.dataset.add,1);fly(a);a.classList.add('ok');a.textContent='✓';setTimeout(()=>{a.classList.remove('ok');a.textContent='+'},1300)}
   const w=e.target.closest('[data-wish]');if(w){toggleWish(w.dataset.wish);w.classList.toggle('on',wish.includes(w.dataset.wish))}
-  const q=e.target.closest('[data-qv]');if(q)openModal(q.dataset.qv);
+  const q=e.target.closest('[data-qv],[data-open]');if(q)openModal(q.dataset.qv||q.dataset.open);
   if(e.target.closest('[data-close]')||e.target.id==='ov')closeAll();
 });
 
+/* fly-to-cart */
+function fly(src){
+  if(calm||!src.getBoundingClientRect)return;
+  const vis=[$('#cartBtn'),$('#bCart')].find(el=>el&&el.offsetParent!==null);if(!vis)return;
+  const s=src.getBoundingClientRect(),t=vis.getBoundingClientRect(),d=document.createElement('i');d.className='fly';document.body.appendChild(d);
+  const x0=s.left+s.width/2-7,y0=s.top+s.height/2-7,x1=t.left+t.width/2-7,y1=t.top+t.height/2-7;
+  d.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`,opacity:1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-60}px) scale(1.2)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.3)`,opacity:.4}],{duration:700,easing:'cubic-bezier(.5,0,.7,.4)'}).onfinish=()=>{d.remove();const b=vis;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')};
+  d.style.left=d.style.top='0';
+}
+
 /* ---------- Wishlist ---------- */
-function toggleWish(id){const i=wish.indexOf(id);i<0?wish.push(id):wish.splice(i,1);store.set('wish',wish);toast(i<0?'❤️ Disimpan ke favorit':'Dihapus dari favorit');badges()}
+function toggleWish(id){const i=wish.indexOf(id);i<0?wish.push(id):wish.splice(i,1);store.set('wish',wish);toast(i<0?'Disimpan ke favorit':'Dihapus dari favorit');badges()}
 function showWish(){filter='wish';$$('#tabs button').forEach(x=>x.classList.remove('on'));render();$('#produk').scrollIntoView()}
 $('#wishBtn').onclick=showWish;$('#bWish').onclick=showWish;
 
 /* ---------- Cart ---------- */
-function addCart(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];store.set('cart',cart);badges(true);drawCart();if(n>0)toast('🛒 '+byId(id).name+' masuk keranjang')}
+function addCart(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];store.set('cart',cart);badges();drawCart();if(n>0)toast(byId(id).name+' masuk keranjang')}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
 function subtotal(){return Object.entries(cart).reduce((s,[id,q])=>s+byId(id).price*q,0)}
-function badges(bump){const c=count(),w=wish.length;[['#cartBadge',c],['#cartBadge2',c],['#wishBadge',w],['#wishBadge2',w]].forEach(([s,v])=>{const el=$(s);el.textContent=v;el.classList.toggle('show',v>0)});if(bump){const b=$('#cartBtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}}
+function badges(){const c=count(),w=wish.length;[['#cartBadge',c],['#cartBadge2',c],['#wishBadge',w],['#wishBadge2',w]].forEach(([s,v])=>{const el=$(s);el.textContent=v;el.classList.toggle('show',v>0)})}
 function drawCart(){
   const ids=Object.keys(cart),f=store.get('form',{});
   $('#dCount').textContent=ids.length?`(${count()} item)`:'';
-  if(!ids.length){$('#db').innerHTML=`<div class="dempty"><div>🧺</div><b>Keranjang masih kosong</b><p>Yuk pilih jamur segar atau crispy favoritmu.</p><button class="btn btn-g" style="margin-top:16px" data-close onclick="location.hash='produk'">Mulai Belanja</button></div>`;$('#df').style.display='none';return}
+  if(!ids.length){$('#db').innerHTML=`<div class="dempty"><div>🧺</div><b>Keranjang masih kosong</b><p>Yuk pilih jamur segar atau crispy favoritmu.</p><a href="#produk" class="btn btn-p" style="margin-top:20px" data-close>Mulai belanja</a></div>`;$('#df').style.display='none';return}
   $('#df').style.display='';
-  $('#db').innerHTML=`<div class="ship">🌿 Pesanan diproses di jam buka 08.00–18.00 WIB. Ongkir dihitung sesuai lokasi.</div>`+
+  $('#db').innerHTML=`<div class="ship">Pesanan diproses di jam buka 08.00–18.00 WIB. Ongkir dihitung sesuai lokasi.</div>`+
   ids.map(id=>{const p=byId(id),q=cart[id];return`<div class="ci"><div class="im">${p.em}${imgTag(p)}</div><div style="flex:1;min-width:0"><div class="nm">${p.name}</div><div class="pr">${rp(p.price)} / ${p.unit}</div><div><span class="qty"><button data-q="${id}" data-d="-1" aria-label="Kurangi">−</button><span>${q}</span><button data-q="${id}" data-d="1" aria-label="Tambah">+</button></span><button class="rm" data-rm="${id}">Hapus</button></div></div><div class="lt">${rp(p.price*q)}</div></div>`}).join('')+
   `<div class="form"><label>Nama<input id="fName" value="${f.name||''}" placeholder="Nama penerima"></label><label>Alamat pengiriman<textarea id="fAddr" rows="2" placeholder="Alamat lengkap">${f.addr||''}</textarea></label><label>Catatan (opsional)<input id="fNote" value="${f.note||''}" placeholder="mis. kirim sore, untuk reseller"></label></div>`;
   $('#sub').textContent=rp(subtotal());
@@ -493,17 +529,17 @@ function closeAll(){$('#drawer').classList.remove('open');$('#drawer').setAttrib
 $('#cartBtn').onclick=openCart;$('#bCart').onclick=openCart;
 $('#checkout').onclick=()=>{
   const n=$('#fName').value.trim(),a=$('#fAddr').value.trim();
-  if(!n||!a){toast('⚠️ Isi nama dan alamat dulu ya');($('#fName').value?$('#fAddr'):$('#fName')).focus();return}
+  if(!n||!a){toast('Isi nama dan alamat dulu ya');($('#fName').value?$('#fAddr'):$('#fName')).focus();return}
   const lines=Object.entries(cart).map(([id,q],i)=>{const p=byId(id);return`${i+1}. ${p.name} × ${q} ${p.unit} = ${rp(p.price*q)}`});
   const msg=`Halo Jamur Lembur, saya mau pesan:\n\n${lines.join('\n')}\n\n*Subtotal: ${rp(subtotal())}*\n\nNama: ${n}\nAlamat: ${a}${$('#fNote').value.trim()?'\nCatatan: '+$('#fNote').value.trim():''}\n\nMohon info ongkir & total pembayarannya. Terima kasih!`;
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
 };
-$('#addBundle').onclick=()=>{addCart('paket5',1);openCart()};
+$('#addBundle').onclick=e=>{addCart('paket5',1);fly(e.currentTarget);setTimeout(openCart,450)};
 
 /* ---------- Quick view ---------- */
 function openModal(id){
   const p=byId(id);let q=1;
-  $('#modal').innerHTML=`<button class="x" data-close aria-label="Tutup">✕</button><div class="mimg">${p.em}${imgTag(p)}</div><div class="mb"><span class="cat">${p.catL}${p.tag?' · '+p.tag:''}</span><h3>${p.name}</h3><div class="price">${rp(p.price)} <small>/ ${p.unit}</small></div><p style="color:var(--mute)">${p.desc}</p><ul>${(p.pts||['Renyah & gurih, dikemas food grade','Tanpa pengawet','Cocok untuk camilan, oleh-oleh & reseller']).map(x=>'<li>✓ '+x+'</li>').join('')}</ul><div class="mrow"><span class="qty"><button id="mm">−</button><span id="mq">1</span><button id="mp">+</button></span><button class="btn btn-g" id="madd">+ Keranjang · <span id="mt">${rp(p.price)}</span></button></div><button class="btn btn-o" style="color:var(--g8)" id="mbuy">Beli Sekarang</button></div>`;
+  $('#modal').innerHTML=`<button class="x" data-close aria-label="Tutup">✕</button><div class="mimg">${p.em}${imgTag(p)}</div><div class="mb"><span class="cat">${p.catL}${p.tag?' · '+p.tag:''}</span><h3>${p.name}</h3><div class="price">${rp(p.price)} <small>/ ${p.unit}</small></div><p style="color:var(--mute)">${p.desc}</p><ul>${(p.pts||['Renyah & gurih, dikemas food grade','Tanpa pengawet','Cocok untuk camilan, oleh-oleh & reseller']).map(x=>'<li>✓ '+x+'</li>').join('')}</ul><div class="mrow"><span class="qty"><button id="mm" aria-label="Kurangi">−</button><span id="mq">1</span><button id="mp" aria-label="Tambah">+</button></span><button class="btn btn-p" id="madd">Tambah · <span id="mt">${rp(p.price)}</span></button></div><button class="btn btn-o" id="mbuy">Beli sekarang</button></div>`;
   const upd=()=>{$('#mq').textContent=q;$('#mt').textContent=rp(p.price*q)};
   $('#mm').onclick=()=>{q=Math.max(1,q-1);upd()};$('#mp').onclick=()=>{q++;upd()};
   $('#madd').onclick=()=>{addCart(id,q);closeAll()};$('#mbuy').onclick=()=>{addCart(id,q);$('#modal').classList.remove('open');openCart()};
@@ -517,15 +553,12 @@ q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();si=-1;if(!v
   const r=P.filter(p=>!p.hidden&&(p.name+' '+p.desc+' '+p.catL+' '+(p.tag||'')).toLowerCase().includes(v));
   sg.innerHTML=r.length?r.map(p=>`<button data-s="${p.id}"><img src="${p.img}" alt="" onerror="this.style.visibility='hidden'"><span><b>${p.name}</b><br><small>${rp(p.price)} / ${p.unit}</small></span></button>`).join(''):'<div style="padding:14px;color:var(--mute);font-size:14px">Tidak ada hasil untuk “'+q.value.replace(/</g,'&lt;')+'”</div>';sg.classList.add('open')});
 q.addEventListener('keydown',e=>{const b=[...sg.querySelectorAll('button')];if(!b.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle('act',i===si))}if(e.key==='Enter'){(b[si]||b[0]).click()}});
-sg.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sg.classList.remove('open');q.value='';openModal(b.dataset.s)}});
+sg.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sg.classList.remove('open');q.value='';q.blur();openModal(b.dataset.s)}});
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))sg.classList.remove('open')});
 
-/* ---------- Toast ---------- */
+/* ---------- Toast & newsletter ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
-$('#nl').addEventListener('submit',e=>{e.preventDefault();toast('✅ Terima kasih! Kami kabari info promo terbaru.');e.target.reset()});
-
-/* ---------- Promo bar rotate ---------- */
-const ps=$$('.promo span');let pi=0;const setP=()=>ps.forEach((s,i)=>{s.style.transform=`translateY(${(i-pi)*100}%)`;s.style.opacity=i===pi?1:0});setP();setInterval(()=>{pi=(pi+1)%ps.length;setP()},3500);
+$('#nl').addEventListener('submit',e=>{e.preventDefault();toast('Terima kasih! Kami kabari info promo terbaru.');e.target.reset()});
 
 /* ---------- Open hours + countdown (WIB) ---------- */
 function tick(){
@@ -533,23 +566,48 @@ function tick(){
   $('#openDot').classList.toggle('on',open);$('#openTxt').textContent=open?'Buka sekarang · tutup 18.00 WIB':'Tutup · buka 08.00 WIB';
   const tgt=new Date(w);if(open){tgt.setHours(18,0,0,0);$('#cdLabel').textContent='Order hari ini ditutup dalam'}else{if(h>=18)tgt.setDate(tgt.getDate()+1);tgt.setHours(8,0,0,0);$('#cdLabel').textContent='Kami buka kembali dalam'}
   let s=Math.max(0,Math.floor((tgt-w)/1e3));const z=n=>String(n).padStart(2,'0');
-  $('#cd').innerHTML=`<i>${z(s/3600|0)}</i>:<i>${z(s%3600/60|0)}</i>:<i>${z(s%60)}</i>`;
+  $('#cd').innerHTML=`<i>${z(s/3600|0)}</i><u>:</u><i>${z(s%3600/60|0)}</i><u>:</u><i>${z(s%60)}</i>`;
 }
 tick();setInterval(tick,1000);
 
-/* ---------- Scroll effects ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll?.('[data-count]').forEach(countUp);io.unobserve(e.target)}}),{threshold:.15});
+/* ---------- Scroll: reveal (staggered), count-up, progress, active nav, parallax ---------- */
+$$('.reveal').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('reveal'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*80+'ms'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll?.('[data-count]').forEach(countUp);io.unobserve(e.target)}}),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));
 function countUp(el){const t=+el.dataset.count,suf=el.dataset.suf||'',d=1400,s=performance.now();const f=n=>{const k=Math.min(1,(n-s)/d);el.textContent=Math.round(t*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const secs=$$('nav.main a[href^="#"]').map(a=>[a,$(a.getAttribute('href'))]);
-addEventListener('scroll',()=>{const y=scrollY;$('#hdr').classList.toggle('scrolled',y>10);$('#toTop').classList.toggle('show',y>700);
-  let cur=secs[0][0];secs.forEach(([a,s])=>{if(s&&s.getBoundingClientRect().top<160)cur=a});secs.forEach(([a])=>a.classList.toggle('on',a===cur))},{passive:true});
+const heroImg=$('#heroImg');let ticking=false;
+function onScroll(){
+  const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  $('#prog').style.transform=`scaleX(${max>0?y/max:0})`;
+  $('#hdr').classList.toggle('scrolled',y>10);$('#toTop').classList.toggle('show',y>700);
+  let cur=null;secs.forEach(([a,s])=>{if(s&&s.getBoundingClientRect().top<160)cur=a});secs.forEach(([a])=>a.classList.toggle('on',a===cur));
+  if(heroImg&&!calm&&y<innerHeight*1.2)heroImg.style.transform=`translateY(${y*.06}px)`;
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 $('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
+/* ---------- Pointer effects (desktop only): hero glow, card tilt, magnetic buttons ---------- */
+if(fine&&!calm){
+  const hero=$('.hero');
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  const grid=$('#grid');
+  grid.addEventListener('pointermove',e=>{const im=e.target.closest('.pimg');if(!im)return;const r=im.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.transform=`perspective(800px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`});
+  grid.addEventListener('pointerout',e=>{const im=e.target.closest('.pimg');if(im&&!im.contains(e.relatedTarget))im.style.transform=''});
+  $$('[data-mag]').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+    b.addEventListener('pointerleave',()=>{b.style.transform=''});
+  });
+}
+
 /* ---------- Testimonial carousel ---------- */
-const tr=$('#track');const step=d=>{const c=tr.querySelector('.tc');tr.scrollBy({left:d*(c.offsetWidth+18),behavior:'smooth'})};
+const tr=$('#track');const step=d=>{const c=tr.querySelector('.tc');tr.scrollBy({left:d*(c.offsetWidth+20),behavior:'smooth'})};
 $('#tPrev').onclick=()=>step(-1);$('#tNext').onclick=()=>step(1);
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* ---------- FAQ: one open at a time ---------- */
+$$('#faqList details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('#faqList details').forEach(o=>{if(o!==d)o.open=false})}));
 
 render();badges();
 </script>
